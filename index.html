@@ -16,7 +16,6 @@ header{position:fixed;inset:0 0 auto;padding:10px 12px;display:flex;gap:6px;alig
 header>*{pointer-events:auto}
 #crumb{display:flex;flex-wrap:wrap;gap:4px;margin-inline-end:auto}
 #crumb button{min-height:36px;padding:2px 10px;font-size:13px;border-width:1.5px}
-#crumb button:last-child{background:var(--ink);color:var(--paper)}
 #bar{position:fixed;inset:auto 0 0;padding:0 12px max(12px,env(safe-area-inset-bottom));pointer-events:none}
 #bar>div{max-width:620px;margin:auto;background:var(--paper);border:2px solid var(--ink);border-radius:20px;padding:8px 14px 10px;pointer-events:auto}
 #kind{font:500 13px var(--k);color:#8a6a00;display:block}
@@ -43,14 +42,14 @@ header>*{pointer-events:auto}
 <header><nav id="crumb" aria-label="أين أنت"></nav><button id="lens" aria-pressed="false">القطاعات</button><button id="srcB">المصادر</button></header>
 <section id="bar"><div><span id="kind"></span><h1 id="nm"></h1><p id="tx" aria-live="polite"></p>
 <div class="row"><button class="z" id="out" aria-label="ابتعد">−</button><button class="z" id="in" aria-label="اقترب">+</button><button id="enter" hidden>ادخل المشهد</button></div></div></section>
-<div id="sc" hidden role="dialog" aria-modal="true" aria-labelledby="scN"><div class="sheet"><div class="top"><h2 id="scN"></h2><button id="scX">أغلق</button></div><p id="scL"></p><div id="scS"></div><p id="scC" aria-live="polite"></p><div id="scQ"></div></div></div>
+<div id="sc" hidden role="dialog" aria-modal="true" aria-labelledby="scN"><div class="sheet"><div class="top"><h2 id="scN"></h2><button id="scX">أغلق</button></div><p id="scL"></p><p id="scLv" class="src"></p><div id="scS"></div><p id="scC" aria-live="polite"></p><div id="scQ"></div></div></div>
 <div id="src" hidden role="dialog" aria-modal="true" aria-labelledby="srcN"><div class="sheet"><div class="top"><h2 id="srcN">المصادر</h2><button id="srcX">أغلق</button></div><div id="srcL"></div></div></div>
 <div id="intro" role="dialog" aria-modal="true" aria-labelledby="inN"><div class="sheet">
 <h1 id="inN">الميزان</h1><p class="sub">نظام يستلهم العدل</p><p class="v" id="inV"></p>
-<p>تصوّر لاتحاد متآخٍ مبني بالسبعة: سبعة بيوت، ثم حارة من 49، ثم حي من 343. اسحب وقرّب لتدخل من الحي إلى البيت، والمس «القطاعات» لترى كيف يخدم بعضها بعضًا.</p>
+<p>تصوّر لاتحاد متآخٍ مبني بالسبعة: سبعة بيوت، ثم حارة من 49، ثم حي من 343، ثم مدينة وإقليم ودولة واتحاد. ابدأ من الأرض، واسحب وقرّب حتى باب البيت، والمس «القطاعات» لترى كيف يخدم بعضها بعضًا.</p>
 <p style="color:#47636a;font-size:15px">مسودة للنقاش، وليست دولة قائمة ولا قانونًا. العدل المطلق لله وحده، وكل ما هنا محاولة بشرية تخطئ وتُصحَّح.</p>
 <div class="row"><button id="go" style="background:var(--gold)">ادخل</button></div></div></div>
-<script src="lib.js"></script><script src="data.js"></script><script src="houses.js"></script><script src="sectors.js"></script><script src="engine.js"></script>
+<script src="lib.js"></script><script src="data.js"></script><script src="houses.js"></script><script src="globe.js"></script><script src="sectors.js"></script><script src="engine.js"></script>
 <script>{
 const $=i=>document.getElementById(i);$('inV').innerHTML=`﴿${AYA.mizan.t}﴾<small>${AYA.mizan.r}</small>`;
 $('go').onclick=()=>{$('intro').hidden=true};
