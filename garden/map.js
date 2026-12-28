@@ -113,8 +113,8 @@ function labels(){g.setTransform(D,0,0,D,0,0);g.direction='rtl';g.textAlign='cen
 /* ---------- اللوحة الجانبية ---------- */
 const btn=(a,v,n,p,c='')=>`<button data-a="${a}" data-v="${v}" class="${c}"${p===undefined?'':` aria-pressed="${!!p}"`}>${n}</button>`,link=k=>GS[k]?`<a href="${GS[k][1]}" target="_blank" rel="noopener">${GS[k][0]}</a>`:'';
 function panel(){$('lv').innerHTML=[['map','الحديقة'],['birds','نفق الطيور'],['play','خلية اللعب']].map(([v,n])=>`<button data-a="go" data-v="${v}" aria-current="${view===v}">${n}</button>`).join('');let h='';
- const back=btn('go',sel&&sel.up||'map','رجوع');
- if(sel&&sel.bird){const b=sel.bird,s=BSRC[b.src];h=`<canvas id="pt" role="img" aria-label="رسم ${b.n}"></canvas><h2>${b.n}</h2><p class="sm"><i dir="ltr">${b.sci}</i> · ${HALLS[b.h].n}</p><dl><dt>صوته</dt><dd>${b.v}</dd><dt>طعامه</dt><dd>${b.f}</dd><dt>موطنه</dt><dd>${b.w}</dd><dt>حالته</dt><dd><span class="tag">${b.s}</span></dd></dl><p class="sm">المصدر: <a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a>، اطُّلع عليه في ديسمبر 2026.</p><div class="row">${back}</div>`}
+ const CALLS=window.SOUND?.CALL||{},back=btn('go',sel&&sel.up||'map','رجوع');
+ if(sel&&sel.bird){const b=sel.bird,s=BSRC[b.src];h=`<canvas id="pt" role="img" aria-label="رسم ${b.n}"></canvas><h2>${b.n}</h2><p class="sm"><i dir="ltr">${b.sci}</i> · ${HALLS[b.h].n}</p>${CALLS[b.id]?`<div class="row" style="align-items:center">${btn('hear',b.id,'اسمع صوته',undefined,'go')}<span class="sm">تقليد إلكتروني، لا تسجيل</span></div>`:''}<dl><dt>صوته</dt><dd>${b.v}</dd><dt>طعامه</dt><dd>${b.f}</dd><dt>موطنه</dt><dd>${b.w}</dd><dt>حالته</dt><dd><span class="tag">${b.s}</span></dd></dl><p class="sm">المصدر: <a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a>، اطُّلع عليه في ديسمبر 2026.</p><div class="row">${back}</div>`}
  else if(sel&&sel.part)h=`<h2>${sel.n}</h2><p>${sel.d}</p>${sel.s?`<p class="sm">المصدر: ${link(sel.s)}</p>`:'<p class="sm">اقتراح تصميم.</p>'}<div class="row">${sel.id==='plan'?btn('flu',1,S.flu?'أنهِ الإنذار':'إنذار: مرض قريب',undefined,'go'):''}${sel.id==='roof'?btn('night',1,S.night?'النهار':'الليل',undefined,'go'):''}${sel.id==='glass'?btn('walk',0,'امشِ في النفق',undefined,'go'):''}${back}</div>`;
  else if(sel&&sel.cell){const a=ACT[sel.id];h=`<h2>${PLAY[sel.id][0]}</h2><p>${PLAY[sel.id][1]}</p><dl>${Object.keys(AUD).filter(k=>a[k]).map(k=>`<dt>${AUD[k]}</dt><dd>${a[k]}</dd>`).join('')}</dl><div class="row">${back}</div>`}
  else if(sel&&sel.zone){const z=ZONES[sel.id];h=`<h2>${z[0]}</h2><p>${z[1]}</p><p><span class="tag">تُبنى في المرحلة ${z[2]}</span></p><div class="row">${back}</div>`}
@@ -131,7 +131,7 @@ function pickBird(id){view='birds';sel={bird:BY[id],up:'birds',n:BY[id].n};panel
 function pickCell(id){view='play';sel={cell:1,id,up:'play'};panel();top0();const h=HB[id];to(h.x,h.y,128,116)}
 function pickZone(id){view='map';sel={zone:1,id,up:'map'};panel();top0();const h=HB[id];to(h.x,h.y,212,190)}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a,v=b.dataset.v;
- if(a==='go')go(v);if(a==='bird')pickBird(v);if(a==='cell')pickCell(v);if(a==='zone')pickZone(v);if(a==='walk')WALK.open();
+ if(a==='go')go(v);if(a==='bird')pickBird(v);if(a==='cell')pickCell(v);if(a==='zone')pickZone(v);if(a==='walk')WALK.open();if(a==='hear')SOUND.hear(v);
  if(a==='night'){S.night=!S.night;keep()}if(a==='flu'){S.flu=!S.flu;keep()}if(a==='aud'){aud=aud===v?'':v;keep()}
  if(a&&!b.isConnected)document.querySelector(`[data-a="${a}"][data-v="${v}"]`)?.focus({preventScroll:true});
  if(b.id==='run'){S.run=!S.run;b.textContent=S.run?'أوقف':'شغّل'}

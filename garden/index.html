@@ -31,10 +31,10 @@ details{margin:6px 0}summary{cursor:pointer;font-weight:600;padding:10px 0}#hide
 </style></head><body>
 <canvas id="cv" tabindex="0" aria-label="لوحة زووم للحديقة: اسحب للتحرك، وقرّب إصبعيك للتكبير، والمس أي شيء ليشرح نفسه"></canvas>
 <div id="top"><h1>حديقة الميزان</h1><a class="pg" href="../">الميزان</a><button id="run">أوقف</button></div>
-<div id="zoom"><button id="zi" aria-label="اقترب">+</button><button id="zo" aria-label="ابتعد">−</button></div>
+<div id="zoom"><button id="zi" aria-label="اقترب">+</button><button id="zo" aria-label="ابتعد">−</button><button id="snd"></button></div>
 <aside id="pan"><nav id="lv"></nav><div id="body" aria-live="polite"></div><button id="hide">أخفِ اللوحة</button></aside>
 <div id="walk" hidden role="dialog" aria-modal="true" aria-label="المشي داخل نفق الطيور"><canvas id="wc"></canvas>
 <div id="wt"><p><span id="wh"></span><small id="wd"></small></p><button id="wx">اخرج</button></div>
-<div id="wb"><div><p id="wp" aria-live="polite"></p><label class="sm" for="wz">مكانك في النفق</label><input type="range" id="wz" min="0" max="118" step="0.5" value="0"><div class="row" style="margin:0"><button id="wg" class="go"></button><button id="wn"></button></div></div></div></div>
-<script src="../madina/draw.js"></script><script src="birds.js"></script><script src="data.js"></script><script src="map.js"></script><script src="walk.js"></script>
+<div id="wb"><div><p id="wp" aria-live="polite"></p><label class="sm" for="wz">مكانك في النفق</label><input type="range" id="wz" min="0" max="118" step="0.5" value="0"><div class="row" style="margin:0"><button id="wg" class="go"></button><button id="wn"></button><button id="ws"></button></div></div></div></div>
+<script src="../madina/draw.js"></script><script src="birds.js"></script><script src="data.js"></script><script src="map.js"></script><script src="walk.js"></script><script src="sound.js"></script>
 </body></html>
