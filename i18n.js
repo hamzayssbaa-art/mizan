@@ -193,7 +193,7 @@ const EN={
 "المس أي شيء في المشهد ليشرح نفسه.": "Touch anything in the scene and it explains itself."
 };
 // نصوص الواجهة الثابتة: [عربي، إنجليزي]
-const UI={pgG:['حديقة الميزان','Al-Mizan Garden'],pgM:['المدينة التي تتحرك','The city that moves'],pgF:['الفكرة مكتوبة','The idea in writing (Arabic)'],lens:['القطاعات','Sectors'],am:['الأمانة','Delivery'],gov:['الحكم','Rule'],ani:['الحيوان','Animals'],src:['المصادر','Sources'],lng:['English','العربية'],
+const UI={pgG:['حديقة الميزان','Al-Mizan Garden'],pgM:['المدينة التي تتحرك','The city that moves'],pgF:['الفكرة مكتوبة','The idea in writing (Arabic)'],lens:['القطاعات','Sectors'],am:['الأمانة','Delivery'],gov:['الحكم','Rule'],ani:['الحيوان','Animals'],src:['المصادر','Sources'],lng:['EN','عربي'],
  enter:['ادخل المشهد','Open the scene'],close:['أغلق','Close'],amN:['سلسلة الأمانة','The trust chain'],amE:['طرفا الدولة','Two ends of the state'],
  amP1:['شاهد: يد إلى يد','Watch: hand to hand'],amP2:['شاهد: السلسلة','Watch: the chain'],how:['كيف حسبت؟','How was this worked out?'],
  stamp:['كل يد تترك ختمًا فيه المكان والوقت، فيُعرف أين الأمانة إن ضاعت. الغرض مغلق، والختم لا يكشف ما فيه.','Every hand leaves a stamp with place and time, so if the item goes missing everyone knows where it was. The item stays sealed, and no stamp reveals what is inside.'],
