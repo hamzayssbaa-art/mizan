@@ -1,5 +1,6 @@
 // أصوات الحديقة: كلها مصنوعة هنا بالحساب (Web Audio)، دون تسجيلات. تقليد مبسط يتبع وصف الصوت في لوحة كل طائر.
 window.SOUND=(()=>{
+const SN={mute:B('أسكت الصوت','Mute'),snd:B('الصوت','Sound'),on:B('شغّل الصوت','Turn sound on')};
 const $=i=>document.getElementById(i),R=(a,b)=>a+Math.random()*(b-a);let C=null,out=null,on=false,bed=null,place='',next=0,timer=0;
 /* ---------- لبنات ---------- */
 const buf=new WeakMap;function noise(c){if(!buf.has(c)){const b=c.createBuffer(1,c.sampleRate*3,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;buf.set(c,b)}const n=c.createBufferSource();n.buffer=buf.get(c);n.loop=true;return n}
@@ -44,6 +45,7 @@ hall1:[.05,0,0,['goura','java','java','rustle'],.8,2.2],
 hall2:[.025,.09,0,['flam','spoon','ibis','drop','flam'],.8,2.2],
 rain:[.02,.03,.13,['drop','drop','zebra'],.3,1.1],koi:[.015,.12,0,['drop','splash','dove'],.8,2.4],
 pasture:[.06,0,0,['cow','sheep','hen','bee'],1.4,3.4],compost:[.05,0,0,['rustle','wood','bee'],1.2,3],kitchen:[.02,0,0,['clink','bee','clink'],1.1,2.8],
+sport:[.05,0,0,['ball','wood','zebra','rustle'],1,2.8],elder:[.04,0,0,['bell','dove','zebra','rustle'],1.6,3.6],
 play:[.03,.03,0,['ball','splash','bell','toy','wood'],1.2,2.8],
 hub:[.03,0,0,['chime','zebra'],2.4,4.6],ball:[.02,0,0,['ball'],.5,1.6],climb:[.05,0,0,['wood','rustle'],.8,2],water:[.01,.13,0,['splash','drop'],.4,1.3],gym:[.015,0,0,['spring','wood'],.8,2],calm:[.03,0,0,['bell'],.6,2.4],tiny:[.025,0,0,['toy','rustle'],1.4,3.2],
 night:[.03,0,0,['cricket','cricket','cricket','dove'],.5,1.5]};
@@ -60,9 +62,9 @@ function tick(){if(!on||document.hidden)return;const w=where(),s=SPOT[w];if(w!==
   next=C.currentTime+play(id,pan,vol)+R(s[4],s[5])}}
 function set(v){if(v&&!boot())return;on=v;if(on){if(!bed)bed=mkBed(C,out);place='';clearInterval(timer);timer=setInterval(tick,120)}else{clearInterval(timer);bed?.forEach(g=>g.gain.setTargetAtTime(0,C.currentTime,.12))}try{localStorage.gsound=on?1:''}catch(e){}ui()}
 function hear(id){if(!CALL[id]||!boot())return;play(id,0,1);if(on)next=C.currentTime+3}
-function ui(){for(const i of['snd','ws']){const b=$(i);b.setAttribute('aria-pressed',on);if(i==='ws')b.textContent=on?'أسكت الصوت':'الصوت';else{b.setAttribute('aria-label',on?'أسكت الصوت':'شغّل الصوت');b.innerHTML=`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.500v-13L7.500 9.500z" fill="currentColor"/>${on?'<path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/>':'<path d="M16 9.500l5 5M21 9.500l-5 5"/>'}</svg>`}}}
+function ui(){for(const i of['snd','ws']){const b=$(i);b.setAttribute('aria-pressed',on);if(i==='ws')b.textContent=t_(on?SN.mute:SN.snd);else{b.setAttribute('aria-label',t_(on?SN.mute:SN.on));b.innerHTML=`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.500v-13L7.500 9.500z" fill="currentColor"/>${on?'<path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/>':'<path d="M16 9.500l5 5M21 9.500l-5 5"/>'}</svg>`}}}
 $('snd').onclick=$('ws').onclick=()=>set(!on);ui();
 document.addEventListener('visibilitychange',()=>{if(!C)return;document.hidden?C.suspend():on&&C.resume()});
 // من شغّل الصوت سابقًا يعود إليه عند أول لمسة، لأن المتصفح يمنعه قبلها
 let was='';try{was=localStorage.gsound}catch(e){}if(was)addEventListener('click',e=>{if(!on&&!e.target.closest('#snd,#ws'))set(true)},{once:true});
-return{hear,set,has:id=>!!CALL[id],CALL,FX,SPOT,where,mkBed,get on(){return on},get place(){return place},get ctx(){return C}}})();
+return{ui,hear,set,has:id=>!!CALL[id],CALL,FX,SPOT,where,mkBed,get on(){return on},get place(){return place},get ctx(){return C}}})();
