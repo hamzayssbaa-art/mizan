@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<title>الميزان: نظام سباعي</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700&family=Amiri:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--sea:#0b5f6b;--deep:#083d47;--sun:#ffc53d;--bg:light-dark(#ffffff,#07222a);--ink:light-dark(#0c2a30,#eaf6f5);--dim:light-dark(#47636a,#a9c6c8);--line:light-dark(#c9dcdd,#23505a);--soft:light-dark(#e3f3f1,#0d333d);--clay:light-dark(#b4532a,#f2a27c);--leaf:light-dark(#2d7a3e,#8fd693);--k:Alexandria,Tahoma,sans-serif;--m:'IBM Plex Sans Arabic',Tahoma,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.75 var(--m);overflow-x:clip}
+section,header,footer{padding:clamp(40px,6vw,80px) max(18px,calc(50vw - 560px))}
+h1,h2,h3{font-family:var(--k);line-height:1.25;margin:0 0 12px;text-wrap:balance}
+h2{font-size:clamp(27px,4.4vw,42px)}h3{font-size:20px}p{margin:0 0 14px;max-width:66ch}
+button{font:600 16px/1.3 var(--m);color:inherit;background:none;border:2px solid currentColor;border-radius:12px;min-height:46px;padding:8px 16px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}a{color:inherit;text-underline-offset:4px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(22px,4vw,52px);align-items:start}
+.v{font:700 clamp(23px,3.6vw,32px)/1.95 Amiri,serif;max-width:none}.v small,.hd small{font:400 15px var(--m);opacity:.8;margin-inline-start:8px}.hd{font-size:20px;font-weight:600}
+.soft{background:var(--soft)}.sea{background:var(--sea);color:#fff}.dim{color:var(--dim)}
+input[type=range]{width:100%;height:44px;accent-color:var(--sea)}label{font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header.sea{padding-block:26px clamp(30px,5vw,60px)}
+header h1{font-size:clamp(44px,8vw,84px);line-height:1.1;margin:0}
+header .v{margin:4px 0 6px;color:var(--sun)}
+#plan{width:100%;max-width:600px;display:block;margin:auto;touch-action:manipulation}
+#plan .w{cursor:pointer}#plan .w path.b{stroke:var(--sea);stroke-width:6}#plan .w.on path.b{stroke:#fff}#plan .w:focus{outline:none}#plan .w:focus-visible path.b{stroke:var(--sun)}
+#plan text{font-family:var(--k);font-weight:700;pointer-events:none;text-anchor:middle}
+.city{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(14px,3vw,44px);align-items:center;margin-top:14px}
+#card{border-top:3px solid var(--sun);padding-top:16px;min-height:330px}#card h2{font-size:29px;margin-bottom:6px}#card ul{list-style:none;padding:0;margin:0}#card li{padding:7px 0;border-top:1px solid #ffffff38}#card li b{color:var(--sun)}
+.sea button[aria-pressed=true]{background:var(--sun);color:#083d47;border-color:var(--sun)}
+</style>
+<header class="sea"><p style="margin:0 0 10px"><a href="../">لوحة الميزان</a> · <a href="../madina/">المدينة التي تتحرك</a></p><h1>الميزان</h1><p class="v">﴿وَالسَّمَاءَ رَفَعَهَا وَوَضَعَ الْمِيزَانَ ۝ أَلَّا تَطْغَوْا فِي الْمِيزَانِ﴾<small>الرحمن 7-8</small></p>
+<p>تصوّر لاتحاد من سبعة قطاعات متصلة. ما يخرج من قطاع يدخل في آخر، فلا يضيع مورد ولا حق. مسودة للنقاش، وليست قانونًا ولا دولة قائمة.</p>
+<div class="row" id="lv" style="margin:16px 0 0"></div>
+<div class="city"><svg id="plan" viewBox="0 0 600 600" role="group" aria-label="مخطط مدينة دائرية من سبعة قطاعات"></svg><div id="card" aria-live="polite"></div></div></header>
+
+<style>
+.pw{display:grid;grid-template-columns:1fr 1fr;gap:0;border:2px solid var(--ink);border-radius:16px;overflow:hidden}.pw>div{padding:18px}.pw>div+div{background:var(--sea);color:#fff}.pw p{margin:0;font-size:18px}
+.locks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:0 28px;padding:0;margin:26px 0 0;list-style:none;counter-reset:l}.locks li{border-top:2px solid var(--line);padding:12px 0}.locks b{display:block;font-family:var(--k)}
+@media(max-width:560px){.pw{grid-template-columns:1fr}}
+</style>
+<section><h2>رأس واحد، والميزان فوقه</h2>
+<p>الأسد يحكم الغاب بقوته. أما الإنسان فيُسأل: من يوقفك إن ظلمت؟ في هذا التصور قائد واحد يوحّد القرار، لكن سلطته أمانة يستطيع الناس استردادها.</p>
+<div class="row" id="sc"></div><div class="pw" aria-live="polite"><div><h3>كل السلطة بيد واحد</h3><p id="pa"></p></div><div><h3>قائد فوقه ميزان</h3><p id="pb"></p></div></div>
+<ol class="locks" id="lk"></ol>
+<p class="v" style="margin:22px 0 0">﴿لَّسْتَ عَلَيْهِم بِمُصَيْطِرٍ﴾<small>الغاشية 22</small></p><p class="dim">خطاب للنبي ﷺ في شأن الدعوة. فإذا لم يكن هو مسيطرًا على القلوب، فمن دونه أولى ألا يدّعي ذلك.</p></section>
+
+<style>
+.band{display:flex;align-items:center;justify-content:center;height:150px;background:linear-gradient(var(--clay),var(--clay)) center/100% 62px no-repeat}
+.band span{background:#083d47;color:#fff;border:4px solid var(--sun);border-radius:22px;width:112px;height:112px;display:grid;place-items:center;font:700 40px var(--k)}
+.see{display:grid;gap:0}.see div{border-top:2px solid var(--line);padding:11px 0}.see b{display:block;color:var(--dim);font-size:15px}
+</style>
+<section class="soft"><h2>سوار واحد للجميع، فلا يُعرف المحتاج</h2><div class="two"><div>
+<p>اليتيم والأرملة والمسكين يأخذون حقهم من الدولة بكرامة. لذلك يحمل كل الناس السوار نفسه، غنيهم وفقيرهم. السوار لا يخزن قصة صاحبه، بل رقمًا يجيب عن سؤال واحد: هل هذه الخدمة مفتوحة له؟</p>
+<div class="row" id="pp"></div><p class="v">﴿فَذَٰلِكَ الَّذِي يَدُعُّ الْيَتِيمَ﴾<small>الماعون 2</small></p></div>
+<div><div class="band"><span aria-hidden="true">٧</span></div><div class="see" id="see" aria-live="polite"></div></div></div></section>
+
+<style>
+#tl{display:flex;height:92px;border-radius:14px;overflow:hidden;margin:8px 0 6px}#tl div{display:grid;place-items:center;font-size:14px;font-weight:600;text-align:center;line-height:1.25;color:#083d47;overflow:hidden}
+.big{font:700 clamp(34px,6vw,56px)/1.15 var(--k);color:var(--clay);display:block}
+.jobs{display:grid;gap:4px}.jobs label{display:grid;grid-template-columns:8.5em 1fr 4.2em;gap:10px;align-items:center;font-size:16px}
+</style>
+<section><h2>يوم يبدأ بعد الفجر بساعتين، وينتهي عمله ظهرًا</h2><div class="two"><div>
+<label for="fj">وقت الفجر عندك: <b id="fjt"></b></label><input type="range" id="fj" min="180" max="390" step="15" value="315">
+<div id="tl" role="img" aria-label="توزيع اليوم"></div><p id="flt"></p></div>
+<div><h3>واجب الحي كل يوم</h3><div class="jobs" id="jb"></div>
+<label for="ppl" style="display:block;margin-top:14px">عدد المشاركين في الحي: <b id="pplt"></b></label><input type="range" id="ppl" min="50" max="1500" step="50" value="700">
+<span class="big" id="hrs"></span><p class="dim">ساعة خدمة في اليوم. من عجز لمرض أو سن فلا شيء عليه، ومن أراد الزيادة فله أجر إرادته.</p></div></div></section>
+
+<style>#hs{width:100%;display:block;border-radius:16px}#hs text{font-family:var(--m);font-weight:600}#hs .z{transition:opacity .25s}</style>
+<section class="soft"><h2>بيت من تراب وخشب، بمخرجين</h2><div class="two"><div><svg id="hs" viewBox="0 0 560 420" role="img" aria-label="مقطع بيت طيني مقوّى بمخرجين"></svg></div>
+<div><p>لا يوجد بيت لا يسقط أبدًا. لكن يوجد بيت مصمم ليعطي أهله وقتًا للخروج. اختر الخطر لترى ما الذي يحميك:</p><div class="row" id="hz"></div><p id="hzt" aria-live="polite" style="min-height:8.5em"></p></div></div>
+<h3 style="margin-top:26px">لماذا ندفع إيجارًا على أرض لم يصنعها أحد؟</h3>
+<div class="two"><div><p>الطير لا يدفع أجرة العش، لأنه يبنيه بنفسه ولا يمنع غيره من الشجرة. الأرض هبة، أما البيت فتعب ومواد وصيانة. فالعدل أن ندفع ثمن البناء، لا ثمن التراب.</p></div>
+<div><p><b>كراء مدى الحياة:</b> الأرض وقف لا يُباع. تسكن البيت ما عشت بمساهمة تغطي صيانته وبناء غيره. إن رحلت، بقي لأهلك حق السكن أولًا، ثم يعود البيت لأسرة تنتظر. وللفكرة شبيه قائم: صناديق الأراضي المجتمعية تؤجر الأرض 99 سنة عادةً، وعليها بعض الأدلة أنها تزيد استقرار السكن <a href="https://www.countyhealthrankings.org/strategies-and-solutions/what-works-for-health/strategies/community-land-trusts">(المصدر)</a>.</p></div></div></section>
+
+<style>.food{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}.food div{padding:22px;color:#062a18}.food h3{margin:0 0 6px}.food p{margin:0}</style>
+<section><h2>الأرض تُطعم من يعمرها</h2><p class="v">﴿هُوَ أَنشَأَكُم مِّنَ الْأَرْضِ وَاسْتَعْمَرَكُمْ فِيهَا﴾<small>هود 61</small></p>
+<div class="two"><div><p>لكل أرض ما يناسبها: قمح في السهل، وزيتون في الجبل، ونخل في الواحة، ومرعى حيث لا يصلح الزرع. وتخدمها التقنية: ريّ بالتنقيط، وحساسات رطوبة، وبذور محفوظة في بنك مشترك.</p></div>
+<div><p><b>النحل:</b> نحو ثلاثة أرباع أنواع المحاصيل الغذائية في العالم تعتمد على الملقحات، ولو جزئيًا <a href="https://www.fao.org/pollination/about/en/">(الفاو)</a>. فلكل حي مناحل وحزام زهور، مع حماية النحل البري أيضًا.</p></div></div>
+<div class="food" id="fd"></div>
+<p class="hd" style="margin-top:24px">«ما من مسلم يغرس غرسًا، أو يزرع زرعًا، فيأكل منه طير أو إنسان أو بهيمة، إلا كان له به صدقة»<small>صحيح البخاري 2320</small></p></section>
+
+<style>.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:20px;list-style:none;padding:0;margin:20px 0 0}.st li{border-top:4px solid var(--sun);padding-top:10px}.st b{font:700 20px var(--k);display:block}</style>
+<section class="sea"><h2>كل بيت فيه مُسعف</h2><p>الإنعاش الفوري قد يضاعف فرصة النجاة من توقف القلب مرتين أو ثلاثًا <a href="https://cpr.heart.org/en/resources/cpr-facts-and-stats">(جمعية القلب الأمريكية)</a>. لذلك يبدأ العلاج قبل وصول السيارة.</p><ol class="st" id="hl"></ol></section>
+
+<section><h2>وزارة واحدة للرياضة والهواية، وباب واحد للجميع</h2><div class="two"><p>في كل حي ملعب وورشة ومسرح ومكتبة. يحصل كل طفل على ساعات متساوية، ذكرًا أو أنثى، غنيًا أو فقيرًا، سليمًا أو من ذوي الإعاقة.</p><p>يُختار الموهوب باختبار معلن، وتُنشر النتائج، ويحكّم من خارج الحي. وتُقسم الميزانية حسب عدد الناس، لا حسب شهرة اللعبة.</p></div></section>
+
+<style>.br{display:grid;grid-template-columns:7.5em 1fr;gap:6px 12px;align-items:center;margin:6px 0 16px}.br i{display:block;height:34px;background:var(--clay);border-radius:0 6px 6px 0}[dir=rtl] .br i{border-radius:6px 0 0 6px}.br span{display:flex;align-items:center;gap:8px;font-weight:600}</style>
+<section class="soft"><h2>المضائق أمانة، لا سلاح</h2><div class="two"><div><p>من يجلس على المضيق يمسك خبز غيره. مرّ عبر هرمز نحو خمس استهلاك العالم من النفط في 2024 ومطلع 2025 <a href="https://www.eia.gov/todayinenergy/detail.php?id=65504">(إدارة الطاقة الأمريكية)</a>.</p>
+<p><b>القاعدة:</b> إدارة مشتركة، ومرور مفتوح للجميع. وهذا أيضًا نص اتفاقية قانون البحار: المرور العابر لا يُعلّق <a href="https://www.un.org/Depts/los/convention_agreements/texts/unclos/part3.htm">(المادة 44)</a>.</p></div>
+<div><b>ملايين براميل النفط يوميًا، النصف الأول من 2025</b><div class="br" id="br"></div></div></div>
+<h3>إلى أين تذهب الثروة؟</h3><p>دخل الموارد يدخل صندوقًا واحدًا دفتره مفتوح. سبعة أسباع: الغذاء، والسكن، والصحة، والتعليم، والكفالة، والأرض، والسبع الأخير يُحفظ لمن لم يولدوا بعد.</p>
+<p class="v">﴿كَيْ لَا يَكُونَ دُولَةً بَيْنَ الْأَغْنِيَاءِ مِنكُمْ﴾<small>الحشر 7</small></p><p class="hd">«المسلمون شركاء في ثلاث: في الكلأ والماء والنار»<small>سنن أبي داود 3477</small></p></section>
+
+<section class="sea"><h2>القدس، قلب الاتحاد في هذا التصور</h2><div class="two"><div><p>اختيرت لأنها عزيزة على المسلمين والمسيحيين واليهود معًا. فالعاصمة هنا امتحان للعدل: إن عدلنا فيها، عدلنا في غيرها.</p><p>أبواب العبادة مفتوحة لأهلها، ولا يُخرج أحد من بيته، ولأهل كل دين مقعد في مجلس المدينة.</p></div>
+<div><p><b>والواقع اليوم:</b> المدينة محل نزاع. يعدّها الإسرائيليون والفلسطينيون عاصمة لهم، وترى أغلب الدول أن وضعها النهائي يُحسم بالتفاوض. لذلك لا يقوم هذا التصور إلا برضا أهلها جميعًا، لا بقوة تُفرض عليهم.</p></div></div>
+<p class="v" style="color:var(--sun)">﴿لَا إِكْرَاهَ فِي الدِّينِ﴾<small>البقرة 256</small></p><p>لكل إنسان دينه وفكره وكلمته، ما لم يعتدِ على غيره. والانضمام إلى الاتحاد طوعي، والخروج منه حق.</p></section>
+
+<style>.pr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 20px;border-top:2px solid var(--line);padding:16px 0;align-items:center}.pr p{margin:0}.pr .row{margin:0}@media(max-width:640px){.pr{grid-template-columns:1fr}}.src{font-size:15px;columns:2 300px;padding-inline-start:18px}</style>
+<section><h2>سبعة اقتراحات تنتظر قرارك</h2><p>هنا تصطدم الفكرة بالواقع. وافق على الاقتراح أو ارفضه، ثم انسخ قراراتك.</p><div id="sg"></div>
+<div class="row" style="margin-top:20px"><button id="cp">انسخ قراراتي</button><span id="cps" aria-live="polite" style="align-self:center"></span></div></section>
+<section class="soft"><h2>ابدأ بحي واحد</h2><ol class="st" id="pl"></ol></section>
+<footer class="sea"><p>العدل المطلق لله وحده. وكل ما هنا محاولة بشرية تستلهمه، وتخطئ وتُصحَّح.</p><p style="font-size:15px">الأرقام من مصادرها المذكورة. أما أعداد الحي والأسباع وأوقات الواجب فاقتراحات تصميم، لا إحصاءات. الآيات مطابقة لنص تنزيل.</p>
+<details><summary>بقية المصادر</summary><ul class="src"><li><a href="https://world-housing.net/category/reports/adobe-earthen/">أداء البيوت الطينية في الزلازل، موسوعة الإسكان العالمية</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10899807">الأغذية فائقة المعالجة والصحة، BMJ 2024</a></li><li><a href="https://www.bhf.org.uk/informationsupport/heart-matters-magazine/nutrition/canned-foods">هل المعلبات ضارة؟ مؤسسة القلب البريطانية</a></li><li><a href="https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints">ممرات النفط، إدارة الطاقة الأمريكية</a></li><li><a href="https://cambridge.org/core/product/identifier/CBO9781316459812A019/type/BOOK_PART">الديمقراطية والمجاعات: حجة سن</a></li><li><a href="https://link.springer.com/article/10.1057%2Fejdr.2009.37">نقد حجة سن</a></li><li><a href="https://www.un.org/unispal/document/auto-insert-195301/">وضع القدس، الأمم المتحدة</a></li></ul></details></footer>
+<script>
+{
+const $=i=>document.getElementById(i),N=['العدل','الغذاء','السكن','الصحة','التعليم','الكفالة','الثروة'];
+const S=[
+{c:'#f4e3c1',i:'scale',l:['سبعة محكّمين يصلحون بين الجيران مجانًا','قضاء مستقل يحاكم الوزير كما يحاكم البائع','محكمة عليا تلغي أي أمر ظالم، ولو أصدره القائد'],g:[[5,'أحكام النفقة وحقوق اليتيم'],[6,'مراجعة دفتر الثروة كل سنة']]},
+{c:'#8ccf7e',i:'farm',l:['بساتين ومناحل وسوق طازج على قدميك','خريطة تربة تقول ماذا يُزرع وأين','مخزون حبوب مشترك لسنة الجفاف'],g:[[3,'طعام طبيعي يقلل المرض'],[2,'قش وخشب للبناء'],[5,'سلال غذاء للأسر']]},
+{c:'#e59a6b',i:'home',l:['343 بيتًا: سبع حارات، في كل منها 49 بيتًا','مصانع طوب ترابي مقوّى وورش نجارة','كود بناء واحد للزلازل والفيضانات'],g:[[1,'ماء مُعاد وسماد من بقايا المطبخ'],[4,'ورش يتعلم فيها البنّاؤون']]},
+{c:'#ffffff',i:'cross',l:['غرفة طوارئ في القلب ومُسعف في كل بيت','مستشفى عام لكل سبعة أحياء','دواء ولقاح يُصنعان ويُوزعان معًا'],g:[[4,'دورات إسعاف في كل مدرسة'],[2,'شروط الهواء والماء في البيوت']]},
+{c:'#7cc7ee',i:'ball',l:['مدرسة وملعب وورشة ومسرح','وزارة واحدة للرياضات والهوايات','جامعات وبطولات مفتوحة للجميع'],g:[[1,'مهندسون زراعيون وتقنية ريّ'],[3,'أطباء وممرضون'],[0,'قضاة يعرفون القانون والرحمة']]},
+{c:'#f6a8b8',i:'heart',l:['من يحتاج يُعرف باسمه عند أهله، لا عند الغرباء','سوار موحد يفتح الخدمات','زكاة ووقف ينتقلان إلى حيث الحاجة'],g:[[4,'منح للأيتام حتى يتخرجوا'],[2,'بيت لكل أرملة وأسرة بلا مأوى']]},
+{c:'#ffc53d',i:'sun',l:['ألواح شمس وورش إصلاح بدل الرمي','مناجم وطاقة بعقود منشورة','مضائق مفتوحة بإدارة مشتركة'],g:[[5,'سُبع الدخل للكفالة'],[3,'أجهزة ودواء'],[1,'طاقة لتحلية الماء والري']]}];
+const L=['الحي','الدولة','الاتحاد'],C=[['قلب الحي','غرفة الطوارئ ومجلس السبعة'],['قلب الدولة','سبعة وزراء يُسألون علنًا'],['القدس','سبعة أمناء وقائد واحد']];
+let lv=0,sel=1;const P=(r,a)=>[300+r*Math.sin(a),300-r*Math.cos(a)],W=Math.PI*2/7;
+const ic={farm:(x,y)=>`<path d="M${x-13} ${y+9}h26M${x-13} ${y+3}h26M${x-13} ${y-3}h26" stroke="#2d7a3e" stroke-width="3"/>`,tree:(x,y)=>`<path d="M${x} ${y+12}v-9" stroke="#6b4226" stroke-width="4"/><circle cx="${x}" cy="${y-4}" r="10" fill="#2d7a3e"/><circle cx="${x-3}" cy="${y-7}" r="5" fill="#5fb35f"/>`,
+home:(x,y)=>`<path d="M${x-10} ${y+10}v-14h20v14z" fill="#fff6e6"/><path d="M${x-14} ${y-3}l14-12 14 12z" fill="#8a3c1c"/><path d="M${x-3} ${y+10}v-7h6v7z" fill="#083d47"/>`,cross:(x,y)=>`<path d="M${x-4} ${y-11}h8v7h7v8h-7v7h-8v-7h-7v-8h7z" fill="#d8344a"/>`,
+ball:(x,y)=>`<rect x="${x-15}" y="${y-9}" width="30" height="19" rx="2" fill="#2d7a3e" stroke="#fff" stroke-width="2"/><circle cx="${x}" cy="${y}" r="4" fill="none" stroke="#fff" stroke-width="1.6"/>`,heart:(x,y)=>`<path d="M${x} ${y+10}c-22-13-9-26 0-15 9-11 22 2 0 15z" fill="#c2244a"/>`,
+sun:(x,y)=>`<rect x="${x-13}" y="${y-8}" width="26" height="16" fill="#174a86"/><path d="M${x-4} ${y-8}v16M${x+5} ${y-8}v16M${x-13} ${y}h26" stroke="#9fd0ff" stroke-width="1.5"/>`,scale:(x,y)=>`<path d="M${x} ${y-11}v20M${x-12} ${y-8}h24M${x-7} ${y+10}h14" stroke="#6b4a12" stroke-width="3" fill="none"/><path d="M${x-18} ${y}h12a6 6 0 0 1-12 0zM${x+6} ${y}h12a6 6 0 0 1-12 0z" fill="#6b4a12"/>`};
+function plan(){let h='<circle cx="300" cy="300" r="297" fill="#2d7a3e"/>';for(let i=0;i<56;i++){const[x,y]=P(287,i/56*Math.PI*2);h+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${7+i%3}" fill="${i%2?'#5fb35f':'#1f5f30'}"/>`}
+ S.forEach((s,i)=>{const a=i*W-W/2,b=a+W,p=[P(92,a),P(272,a),P(272,b),P(92,b)].map(q=>q.map(v=>v.toFixed(1)).join(' '));h+=`<g class="w${i===sel?' on':''}" tabindex="0" role="button" aria-pressed="${i===sel}" aria-label="${N[i]}" data-i="${i}"><path class="b" d="M${p[0]}L${p[1]}A272 272 0 0 1 ${p[2]}L${p[3]}A92 92 0 0 0 ${p[0]}Z" fill="${s.c}"/>`;
+ for(const[r,n]of[[240,5],[128,2]])for(let k=0;k<n;k++){const[x,y]=P(r,a+W*(k+.5+(n===5?0:0))/n);h+=ic[k%2&&n===5?'tree':s.i](x,y)}const[tx,ty]=P(184,i*W);h+=`<text x="${tx}" y="${ty+9}" font-size="29" fill="#083d47">${N[i]}</text></g>`});
+ h+='<defs><marker id="ar" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.4" markerHeight="4.4" orient="auto"><path d="M0 0L10 5 0 10z" fill="#d8344a"/></marker></defs>';
+ for(const[t]of S[sel].g){const[a,b]=P(150,sel*W),[c,d]=P(150,t*W);h+=`<path d="M${a} ${b}Q300 300 ${c} ${d}" fill="none" stroke="#fff" stroke-width="11" pointer-events="none"/><path d="M${a} ${b}Q300 300 ${c} ${d}" fill="none" stroke="#d8344a" stroke-width="6" marker-end="url(#ar)" pointer-events="none"/>`}
+ h+=`<g pointer-events="none"><circle cx="300" cy="300" r="66" fill="#083d47" stroke="#ffc53d" stroke-width="6"/><text x="300" y="309" font-size="${lv===2?33:22}" fill="#fff">${C[lv][0]}</text></g>`;$('plan').innerHTML=h;
+ const s=S[sel],from=S.flatMap((q,i)=>q.g.filter(g=>g[0]===sel).map(g=>`<li><b>يأخذ من ${N[i]}:</b> ${g[1]}</li>`)).join('');$('card').innerHTML=`<h2>${N[sel]}</h2><p style="font-size:20px">${s.l[lv]}.</p><ul>${s.g.map(g=>`<li><b>يعطي ${N[g[0]]}:</b> ${g[1]}</li>`).join('')}${from}</ul><p style="margin-top:12px;opacity:.85">في القلب: ${C[lv][1]}.</p>`}
+$('lv').innerHTML=L.map((l,i)=>`<button data-l="${i}" aria-pressed="${i===0}">${l}</button>`).join('');$('lv').onclick=e=>{const b=e.target.closest('button');if(!b)return;lv=+b.dataset.l;press($('lv'),b);plan()};
+const press=(p,b)=>p.querySelectorAll('button').forEach(q=>q.setAttribute('aria-pressed',q===b));
+const pickW=e=>{const g=e.target.closest('.w');if(!g)return;sel=+g.dataset.i;plan();if(e.type==='keydown')$('plan').querySelector(`[data-i="${sel}"]`).focus()};$('plan').onclick=pickW;$('plan').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pickW(e)}};plan();
+const chips=(id,a,f)=>{$(id).innerHTML=a.map((x,i)=>`<button data-i="${i}" aria-pressed="${!i}">${x}</button>`).join('');$(id).onclick=e=>{const b=e.target.closest('button');if(b){press($(id),b);f(+b.dataset.i)}};f(0)};
+const Q=[['القائد عادل','قرار سريع ونتيجة جيدة، ما دام حيًّا وما دام عادلًا.','قرار أبطأ قليلًا، ويبقى العدل بعده لأنه في النظام لا في الشخص.'],['القائد أخطأ','يصل الخطأ إلى كل بيت في اليوم نفسه، ولا يجرؤ أحد أن يخبره.','يعترض المجلس أو تنشر الصحافة، فيُوقف القرار قبل أن يعم.'],['القائد ظلم','لا محكمة فوقه. يبقى للناس الصبر أو الدم.','تحاكمه محكمة مستقلة، ويعزله المجلس دون حرب.'],['مات القائد فجأة','فراغ، ثم صراع بين من يريدون الكرسي.','يتولى نائب معروف سبعة أسابيع حتى يختار الناس غيره.']];
+chips('sc',Q.map(q=>q[0]),i=>{$('pa').textContent=Q[i][1];$('pb').textContent=Q[i][2]});
+$('lk').innerHTML=[['مدة معلومة','سبع سنوات، مرة واحدة.'],['اختيار','بيعة حرة واقتراع سري.'],['شورى','مجلس يستطيع أن يقول لا.'],['قضاء','محكمة لا يعيّنها ولا يعزلها.'],['بيت المال','دفتر مفتوح لكل مواطن.'],['ذمة مالية','يُعلن ما يملك قبل الحكم وبعده.'],['كلمة حرة','لا يُسجن أحد لأنه نصح أو انتقد.']].map(x=>`<li><b>${x[0]}</b>${x[1]}</li>`).join('');
+const G=[['يتيم في العاشرة','مدرسة وطعام وعلاج وملعب','وصيّه، ومبلغ كفالته، وموعد زيارته'],['أرملة','سكن وعلاج وراتب شهري','عقد البيت، وموعد الراتب'],['أسرة محتاجة','طعام ونقل وتدريب على عمل','ما بقي من الدعم وكيف تستغني عنه'],['تاجر ميسور','علاج ونقل، ويدفع حصته آليًا','ما دفعه، وأين صُرف']];
+chips('pp',G.map(g=>g[0]),i=>{$('see').innerHTML=[['يرى البائع أو الطبيب','الخدمة مفتوحة. لا اسم ولا سبب.'],['يرى صاحب السوار',G[i][2]+'.'],['يفتح السوار',G[i][1]+'.'],['إن ضاع السوار','يُوقف فورًا، ولا يجد فيه السارق أي معلومة.']].map(x=>`<div><b>${x[0]}</b>${x[1]}</div>`).join('')});
+const tm=m=>`${Math.floor(m/60)}:${String(m%60).padStart(2,'0')}`;
+const J=[['غرس وسقي',10],['تنظيف',15],['زيارة جار أو مسنّ',5]];$('jb').innerHTML=J.map((j,i)=>`<label for="j${i}"><span>${j[0]}</span><input type="range" id="j${i}" min="0" max="30" step="5" value="${j[1]}"><b id="jt${i}"></b></label>`).join('');
+function day(){const f=+$('fj').value,s=f+120,w=720-s;$('fjt').textContent=tm(f)+' صباحًا';const d=J.reduce((a,j,i)=>{const v=+$('j'+i).value;$('jt'+i).textContent=v+' د';return a+v},0);
+ $('tl').innerHTML=[[f,'#a9c3d9','نوم'],[120,'#ffe29a','فطور وحي'],[w,'#e59a6b','عمل'],[600,'#8ccf7e','أهل وتعلم ورياضة'],[120,'#a9c3d9','نوم']].map(x=>`<div style="width:${x[0]/14.4}%;background:${x[1]}">${x[0]>150||x[0]===120&&x[1]==='#ffe29a'?x[2]:''}</div>`).join('');
+ const h=Math.floor(w/60),m=w%60;$('flt').innerHTML=`العمل من <b>${tm(s)}</b> إلى <b>12:00</b>، أي ${h} ${h<3?'':'ساعات'}${m?' و'+m+' دقيقة':''}. ${w<270?'في الشتاء يقصر اليوم، فيُعوّض النقص في الصيف.':w>390?'هذا يوم طويل، فيُقطع باستراحة.':''} المستشفيات والإطفاء والخبز تعمل بالتناوب ليلًا ونهارًا.`;
+ const p=+$('ppl').value;$('pplt').textContent=p;$('hrs').textContent=Math.round(p*d/60).toLocaleString('en')}
+document.querySelectorAll('#fj,#ppl,#jb input').forEach(e=>e.oninput=day);day();
+$('hs').innerHTML=`<rect width="560" height="420" fill="#bfe6ee"/><circle cx="480" cy="62" r="28" fill="#ffc53d"/><rect y="338" width="560" height="82" fill="#8a5a36"/><rect y="330" width="560" height="14" fill="#5fb35f"/>
+<g class="z" data-z="1"><path d="M96 338h368v-32H96z" fill="#8f979c"/><path d="M96 322h368M150 306v16M210 322v16M270 306v16M330 322v16M390 306v16" stroke="#5f686d" stroke-width="3"/></g>
+<g class="z" data-z="02"><rect x="112" y="150" width="336" height="156" fill="#fff3df"/><path d="M112 150h26v156h-26zM422 150h26v156h-26zM268 150h20v96h-20z" fill="#cf7f4c"/></g>
+<g class="z" data-z="0"><path d="M112 176h26M112 202h26M112 228h26M112 254h26M112 280h26M422 176h26M422 202h26M422 228h26M422 254h26M422 280h26M121 150v156M130 150v156M431 150v156M440 150v156" stroke="#174a86" stroke-width="2.5"/><path d="M104 138h352v14H104z" fill="#6b4226"/></g>
+<g class="z" data-z="02"><path d="M80 138L280 58l200 80z" fill="#a5623f"/><path d="M118 138L280 74l162 64z" fill="#7a4326"/><path d="M280 74v64M200 106v32M360 106v32" stroke="#e8c39a" stroke-width="6"/></g>
+<g class="z" data-z="2"><path d="M330 78V28h44v68z" fill="#cf7f4c"/><path d="M338 38h28M338 48h28" stroke="#083d47" stroke-width="4"/></g>
+<g class="z" data-z="03"><path d="M138 214h44v92h-44zM378 214h44v92h-44z" fill="#2d7a3e"/><circle cx="174" cy="262" r="4" fill="#ffc53d"/><circle cx="386" cy="262" r="4" fill="#ffc53d"/><path d="M96 262H50m0 0 12-9m-12 9 12 9M464 262h46m0 0-12-9m12 9-12 9" stroke="#d8344a" stroke-width="6" fill="none"/></g>
+<rect x="204" y="190" width="46" height="42" fill="#7cc7ee" stroke="#6b4226" stroke-width="5"/><rect x="306" y="190" width="46" height="42" fill="#7cc7ee" stroke="#6b4226" stroke-width="5"/><path d="M196 306v-26h72v26M300 306v-22h54v22" stroke="#6b4226" stroke-width="6" fill="none"/><path d="M144 164h118M294 164h122" stroke="#0b5f6b" stroke-width="7" stroke-dasharray="7 7"/>
+<path d="M30 330v-52" stroke="#6b4226" stroke-width="8"/><circle cx="30" cy="262" r="26" fill="#2d7a3e"/><circle cx="22" cy="254" r="12" fill="#5fb35f"/><rect x="506" y="300" width="34" height="30" fill="#ffc53d" stroke="#6b4226" stroke-width="3"/><path d="M506 315h34" stroke="#6b4226" stroke-width="3"/>
+<g font-size="17" fill="#fff" text-anchor="middle"><text x="280" y="376">أساس حجري مرتفع، وجدار ترابي بشبكة تقوية،</text><text x="280" y="402">وسقف خشبي خفيف، ومخرجان متقابلان</text></g>`;
+const Z=[['زلزال','الطين وحده من أخطر المواد: انهيار بيوت اللبن أسهم في كثير من وفيات زلزال بم 2003، وعددها أكثر من 43 ألفًا. لكن بيوتًا طينية مقوّاة في بيرو خرجت من زلزال 2001 دون ضرر. الفرق في شبكة التقوية، والحزام الخشبي أعلى الجدار، والسقف الخفيف، وطابق واحد.'],['فيضان','الماء يذيب الطين. الحل أساس من حجر يرفع الجدار، وسقف بارز، وطلاء جيري، والأهم: لا نبني في مجرى الوادي. وفي الأرض الرطبة يكون الخشب المعالج أنفع.'],['حر وبرد','الجدار السميك يخزن برودة الليل ويؤخر حر النهار. وملقف الهواء يسحب النسيم إلى الداخل، فتقل الحاجة إلى التكييف.'],['حريق','مخرجان متقابلان: إن سدّت النار أحدهما بقي الآخر. الطين لا يشتعل، أما الخشب فيحتاج معالجة وكاشف دخان.']];
+chips('hz',Z.map(z=>z[0]),i=>{$('hzt').textContent=Z[i][1];document.querySelectorAll('#hs .z').forEach(g=>g.style.opacity=g.dataset.z.includes(i)?1:.28)});
+$('fd').innerHTML=[['#8ccf7e','كل يوم','خبز كامل، وخضر وفاكهة الموسم، وبقول، وزيت زيتون، وعسل، ولبن.'],['#ffe29a','يُحفظ بالطريقة الطبيعية','تجفيف وتخليل وتجميد وتعليب بسيط بلا إضافات. هذا مخزون سنة الجفاف.'],['#f6a8b8','يخرج من المدارس والمستشفيات','الأغذية فائقة المعالجة. أما الشيبس والمثلجات فتُصنع من مكونات طبيعية معدودة.']].map(x=>`<div style="background:${x[0]}"><h3>${x[1]}</h3><p>${x[2]}</p></div>`).join('');
+$('hl').innerHTML=[['البيت','دورة إسعاف مجانية باختبار، تُجدد كل سنتين.'],['الحارة','صندوق إسعاف وجهاز صدمات لكل 49 بيتًا.'],['قلب الحي','غرفة طوارئ مفتوحة ليلًا ونهارًا.'],['المستشفى','جراحة وتخصصات لكل سبعة أحياء.']].map(x=>`<li><b>${x[0]}</b>${x[1]}</li>`).join('');
+$('br').innerHTML=[['ملقا',23.2],['هرمز',20.9],['السويس وسوميد',4.9],['باب المندب',4.2],['المضائق التركية',3.7]].map(x=>`<b>${x[0]}</b><span><i style="width:${x[1]/23.2*78}%"></i>${x[1]}</span>`).join('');
+const U=[['سلطة القائد','اجعلها محدودة بسبعة أقفال، لا مطلقة. العادل لا تضره المحاسبة، والظالم لا يوقفه غيرها.'],['السوار','اجعله اختياريًا وموحد الشكل، مع بطاقة بديلة. سوار يميّز اليتيم يجرحه، وقاعدة بيانات واحدة خطر على الجميع.'],['واجب الحي','اجعله تطوعًا بحوافز، لا إجبارًا بعقوبة. الإجبار اليومي يحوّل الخير إلى سخرة.'],['المعلبات','لا تمنعها كلها. البقول والسمك المعلب بلا إضافات طعام جيد ومخزون للطوارئ. المشكلة الأوضح في الأغذية فائقة المعالجة.'],['الاكتفاء الذاتي','اطلبه للاتحاد كله، لا لكل بلد. بلاد قليلة الماء تخسر ماءها إن زرعت كل قمحها.'],['الكراء مدى الحياة','اترك لمن يريد أن يملك بيته حق التملك، مع بقاء أرض الوقف خارج السوق. الاختيار يحمي الفكرة من الرفض.'],['الاسم','قل «نظام يستلهم العدل»، لا «عدل إلهي». حتى لا يُتهم من ينتقد الحكومة بأنه ينتقد الله.']];
+let A={};try{A=JSON.parse(localStorage.mizan||'{}')}catch(e){}
+$('sg').innerHTML=U.map((u,i)=>`<div class="pr"><p><b>${u[0]}:</b> ${u[1]}</p><div class="row" data-i="${i}"><button data-v="1" aria-pressed="${A[i]===1}">أوافق</button><button data-v="0" aria-pressed="${A[i]===0}">أرفض</button></div></div>`).join('');
+$('sg').onclick=e=>{const b=e.target.closest('button');if(!b)return;const r=b.parentElement;A[r.dataset.i]=+b.dataset.v;press(r,b);try{localStorage.mizan=JSON.stringify(A)}catch(e){}};
+$('cp').onclick=async()=>{const t='قراراتي في الميزان:\n'+U.map((u,i)=>`- ${u[0]}: ${A[i]===1?'أوافق':A[i]===0?'أرفض':'لم أقرر'}`).join('\n');try{await navigator.clipboard.writeText(t);$('cps').textContent='نُسخت'}catch(e){$('cps').textContent='لم يسمح المتصفح بالنسخ'}};
+$('pl').innerHTML=[['الشهر الأول','49 بيتًا متطوعًا، وعشر دقائق في اليوم.'],['الشهر الثالث','دورة إسعاف، ومنحل، وبستان صغير.'],['السنة الأولى','بيت نموذجي يختبره مهندس زلازل.'],['السنة الثالثة','سبع حارات وصندوق وقف بدفتر منشور.'],['بعدها','ننشر ما نجح وما فشل، ثم يقرر حي آخر بنفسه.']].map(x=>`<li><b>${x[0]}</b>${x[1]}</li>`).join('');
+}
+</script></body></html>

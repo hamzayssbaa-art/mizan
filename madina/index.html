@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<title>المدينة التي تتحرك</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700&family=Amiri:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light;--ink:#17324a;--dim:#4a6377;--line:#cfe0e8;--sea:#0b7fa3;--sun:#ffc53d;--k:Alexandria,Tahoma,sans-serif;--m:'IBM Plex Sans Arabic',Tahoma,sans-serif}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}body{margin:0;overflow:hidden;background:#1aa7c4;color:var(--ink);font:400 16px/1.65 var(--m)}
+#cv{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;outline:none}
+button{font:600 15px/1.25 var(--m);color:inherit;background:#fff;border:2px solid var(--line);border-radius:12px;min-height:44px;padding:7px 14px;cursor:pointer}
+button:hover{border-color:var(--ink)}button[aria-pressed=true],button[aria-current=true]{background:var(--ink);border-color:var(--ink);color:#fff}button.go{background:var(--sun);border-color:var(--sun)}
+:focus-visible{outline:3px solid #e8452f;outline-offset:2px}a{color:#0a5c80;text-underline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#top{position:fixed;top:10px;inset-inline:10px;display:flex;gap:8px;align-items:center;pointer-events:none;z-index:2}#top>*{pointer-events:auto}
+#top h1{font:700 19px/1.2 var(--k);margin:0;background:#fff;border-radius:12px;padding:11px 14px;margin-inline-end:auto}
+#home{font:600 15px/1.25 var(--m);color:inherit;text-decoration:none;background:#ffc53d;border-radius:12px;min-height:44px;padding:12px}@media(max-width:400px){#ttl{display:none}#home{margin-inline-end:auto}}
+#zoom{position:fixed;inset-inline-start:10px;top:68px;display:grid;gap:6px;z-index:2}#zoom button{width:44px;padding:0;font-size:22px}
+</style>
+<canvas id="cv" tabindex="0"></canvas>
+<div id="top"><h1 id="ttl">المدينة التي تتحرك</h1><a id="home" href="../" aria-label="الميزان / Al-Mizan">الميزان</a><button id="run"></button><button id="lng"></button></div>
+<div id="zoom"><button id="zi" aria-label="+">+</button><button id="zo" aria-label="−">−</button></div>
+<style>
+#pan{position:fixed;z-index:3;background:#fff;display:flex;flex-direction:column}
+#lv{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:8px;flex:none}#lv button{padding:4px 2px;font-size:14px;border-color:transparent;background:#eaf4f8}#lv button[aria-current=true]{background:var(--ink)}
+#body{overflow-y:auto;padding:4px 16px 14px;overscroll-behavior:contain}#body h2{font:700 21px/1.35 var(--k);margin:6px 0 4px;text-wrap:balance}#body p{margin:0 0 10px}#body h3{font:700 16px/1.4 var(--k);margin:16px 0 6px}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.sm{font-size:14px;color:var(--dim)}
+#hide{border:0;min-height:44px;border-radius:0;background:none;font-size:14px;color:var(--dim);flex:none;padding:4px}
+input[type=range]{width:100%;height:44px;accent-color:var(--ink);margin:0}label{font-weight:600;display:flex;justify-content:space-between;gap:10px}
+table{width:100%;border-collapse:collapse;margin:6px 0 10px;font-size:15px}th,td{padding:7px 4px;text-align:start;border-top:1px solid var(--line);font-weight:400}thead th{border:0;font-weight:600}td{font-weight:600;white-space:nowrap}td.b{background:#d8f5e2}td.big{font:700 24px/1.2 var(--k)}
+.v{font:700 24px/2 Amiri,'Traditional Arabic',serif;margin:0 0 4px}.ay{border-top:1px solid var(--line);padding:12px 0}
+details{margin:8px 0}summary{cursor:pointer;font-weight:600;min-height:44px;padding:9px 0}#ants{width:100%;height:150px;display:block}
+@media(max-width:759px){#pan{inset:auto 0 0;max-height:46dvh;border-radius:18px 18px 0 0}#pan.min #body{display:none}#top h1{font-size:15px;padding:13px 10px;white-space:nowrap}#top button{padding:7px 10px}}
+@media(min-width:760px){#pan{top:66px;max-height:calc(100dvh - 78px);inset-inline-end:12px;width:380px;border-radius:18px;overflow:hidden}#pan.min #body{display:none}}
+</style>
+<aside id="pan"><nav id="lv"></nav><div id="body" aria-live="polite"></div><button id="hide"></button></aside>
+<script src="sim.js"></script><script src="draw.js"></script><script src="data.js"></script><script src="app.js"></script>
+</body></html>
