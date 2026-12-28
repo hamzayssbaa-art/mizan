@@ -15,6 +15,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
 header{position:fixed;inset:0 0 auto;padding:8px 10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;pointer-events:none}
 header>button{min-height:36px;padding:2px 11px;font-size:13px;border-width:1.5px}
 header>*{pointer-events:auto}
+@media(max-width:400px){header>button,#row1>button,#crumb button{font-size:12px;padding:2px 8px;min-height:34px}header{gap:4px;padding:6px 8px}}
 #row1{display:flex;gap:6px;flex:1 1 100%;align-items:center}#row1>button{min-height:36px;padding:2px 11px;font-size:13px;border-width:1.5px;margin-inline-start:auto}
 #crumb{display:flex;flex-wrap:wrap;gap:4px}
 #crumb button{min-height:36px;padding:2px 10px;font-size:13px;border-width:1.5px}
