@@ -68,4 +68,4 @@ function paintInside(n){R=rng(n.seed+5);const s=HOUSE[n.style],wall='#d9a06a';
  tree(.86,.46,.5,'#5fbf5a');tree(-.9,.46,.36,'#4aa84a');
  // أسماء الأشياء
  c.save();c.scale(.01,.01);c.font='600 5px "IBM Plex Sans Arabic",Tahoma,sans-serif';c.textAlign='center';c.textBaseline='middle';
- for(const[l,,x,y]of INSIDE){const w=c.measureText(l).width+4;c.fillStyle='rgba(255,255,255,.9)';c.beginPath();c.roundRect(x*100-w/2,y*100-3.6,w,7.2,3.6);c.fill();c.lineWidth=.5;c.strokeStyle='#1a1630';c.stroke();c.fillStyle='#1a1630';c.fillText(l,x*100,y*100+.3)}c.restore()}
+ for(const[l0,,x,y]of INSIDE){const l=tr(l0),w=c.measureText(l).width+4;c.fillStyle='rgba(255,255,255,.9)';c.beginPath();c.roundRect(x*100-w/2,y*100-3.6,w,7.2,3.6);c.fill();c.lineWidth=.5;c.strokeStyle='#1a1630';c.stroke();c.fillStyle='#1a1630';c.fillText(l,x*100,y*100+.3)}c.restore()}

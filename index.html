@@ -15,7 +15,8 @@ button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
 header{position:fixed;inset:0 0 auto;padding:8px 10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;pointer-events:none}
 header>button{min-height:36px;padding:2px 11px;font-size:13px;border-width:1.5px}
 header>*{pointer-events:auto}
-#crumb{display:flex;flex-wrap:wrap;gap:4px;flex:1 1 100%}
+#row1{display:flex;gap:6px;flex:1 1 100%;align-items:center}#row1>button{min-height:36px;padding:2px 11px;font-size:13px;border-width:1.5px;margin-inline-start:auto}
+#crumb{display:flex;flex-wrap:wrap;gap:4px}
 #crumb button{min-height:36px;padding:2px 10px;font-size:13px;border-width:1.5px}
 #bar{position:fixed;inset:auto 0 0;padding:0 12px max(12px,env(safe-area-inset-bottom));pointer-events:none}
 #bar>div{max-width:620px;margin:auto;background:var(--paper);border:2px solid var(--ink);border-radius:20px;padding:8px 14px 10px;pointer-events:auto}
@@ -28,7 +29,7 @@ header>*{pointer-events:auto}
 #am>div{max-width:620px;margin:auto;background:var(--paper);border:2px solid var(--ink);border-radius:20px;padding:8px 14px 10px;pointer-events:auto;max-height:46vh;overflow-y:auto}
 #am h2{font:700 20px var(--k);margin:0}#am p{margin:4px 0}#amC{font:600 15px var(--k)}#amT{margin:4px 0;padding:0;list-style:none;font-size:14px;max-height:7.5em;overflow-y:auto}#amT span{color:#47636a}summary{font:600 15px var(--k);cursor:pointer;margin-top:6px}details p{font-size:14px}
 @media(min-width:900px){#am{inset:auto auto 0 0;width:460px}#am>div{max-height:calc(100vh - 110px)}}
-#sc,#src,#intro{position:fixed;inset:0;background:var(--paper);overflow-y:auto;z-index:5}
+#sc,#src,#intro,#gv{position:fixed;inset:0;background:var(--paper);overflow-y:auto;z-index:5}
 .sheet{max-width:680px;margin:auto;padding:12px 14px 30px}
 .top{display:flex;align-items:center;gap:10px;position:sticky;top:0;background:var(--paper);padding:6px 0;z-index:1}
 .top h2{font:700 26px var(--k);margin:0;flex:1}
@@ -42,27 +43,38 @@ header>*{pointer-events:auto}
 #intro h1{font:700 clamp(46px,12vw,80px)/1.05 var(--k);margin:0}
 #intro .sub{font:600 20px var(--k);color:#8a6a00;margin:0}
 #src li{margin-bottom:10px}#src h3{font:700 19px var(--k);margin:18px 0 6px}
+#gv svg{width:100%;display:block;font-family:var(--k)}#gv .it{cursor:pointer}#gv .it.on{filter:drop-shadow(0 0 6px #ffc53d)}#gv h3{font:700 20px var(--k);margin:20px 0 6px}.cap{background:#fff8e0;border:2px solid var(--ink);border-radius:14px;padding:8px 12px;min-height:2.6em}
+.cards{list-style:none;padding:0;margin:0;display:grid;gap:8px}.cards li{border-top:2px solid #e8e2d0;padding-top:6px}.cards b{display:block;font-family:var(--k)}.note{color:#47636a;font-size:15px}
+.day{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:start}.day ul{margin:4px 0;padding-inline-start:18px}
+[dir=ltr] .v{text-align:right}
 </style></head><body>
 <canvas id="cv" aria-label="لوحة زووم: اسحب للتحرك، وقرّب إصبعيك للتكبير"></canvas>
-<header><nav id="crumb" aria-label="أين أنت"></nav><button id="lens" aria-pressed="false">القطاعات</button><button id="amB" aria-pressed="false">الأمانة</button><button id="srcB">المصادر</button></header>
+<header><div id="row1"><nav id="crumb" aria-label="أين أنت"></nav><button id="lng" data-t="lng">English</button></div><button id="lens" aria-pressed="false" data-t="lens">القطاعات</button><button id="amB" aria-pressed="false" data-t="am">الأمانة</button><button id="govB" data-t="gov">الحكم</button><button id="aniB" data-t="ani">الحيوان</button><button id="srcB" data-t="src">المصادر</button></header>
 <section id="bar"><div><span id="kind"></span><h1 id="nm"></h1><p id="tx" aria-live="polite"></p>
-<div class="row"><button class="z" id="out" aria-label="ابتعد">−</button><button class="z" id="in" aria-label="اقترب">+</button><button id="enter" hidden>ادخل المشهد</button></div></div></section>
-<section id="am" hidden aria-labelledby="amN"><div><div class="row" style="justify-content:space-between"><h2 id="amN">سلسلة الأمانة</h2><button id="amX">أغلق</button></div>
-<p id="amS" aria-live="polite"></p><div class="row"><button id="amE">طرفا الدولة</button></div>
-<div id="amR" hidden><p id="am1"></p><p id="am2"></p><p id="amW" class="src"></p><div class="row"><button id="amP1">شاهد: يد إلى يد</button><button id="amP2" style="background:var(--gold)">شاهد: السلسلة</button></div><p id="amC" aria-live="polite"></p><ul id="amT"></ul></div>
-<details><summary>كيف حسبت؟</summary><p id="amEx"></p><p>كل يد تترك ختمًا فيه المكان والوقت، فيُعرف أين الأمانة إن ضاعت. الغرض مغلق، والختم لا يكشف ما فيه.</p><p>افتراضات تصميم: بيت كل 20 مترًا، ودقيقة لكل يد، والناقل يمشي 5 كم/ساعة داخل الحي، ويركب دراجة 15 كم/ساعة في المدينة، وعربة 40 كم/ساعة بين المدن.</p></details></div></section>
-<div id="sc" hidden role="dialog" aria-modal="true" aria-labelledby="scN"><div class="sheet"><div class="top"><h2 id="scN"></h2><button id="scX">أغلق</button></div><p id="scL"></p><p id="scLv" class="src"></p><div id="scS"></div><p id="scC" aria-live="polite"></p><div id="scQ"></div></div></div>
-<div id="src" hidden role="dialog" aria-modal="true" aria-labelledby="srcN"><div class="sheet"><div class="top"><h2 id="srcN">المصادر</h2><button id="srcX">أغلق</button></div><div id="srcL"></div></div></div>
+<div class="row"><button class="z" id="out" aria-label="ابتعد">−</button><button class="z" id="in" aria-label="اقترب">+</button><button id="enter" hidden data-t="enter">ادخل المشهد</button></div></div></section>
+<section id="am" hidden aria-labelledby="amN"><div><div class="row" style="justify-content:space-between"><h2 id="amN" data-t="amN">سلسلة الأمانة</h2><button id="amX" data-t="close">أغلق</button></div>
+<p id="amS" aria-live="polite"></p><div class="row"><button id="amE" data-t="amE">طرفا الدولة</button></div>
+<div id="amR" hidden><p id="am1"></p><p id="am2"></p><p id="amW" class="src"></p><div class="row"><button id="amP1" data-t="amP1">شاهد: يد إلى يد</button><button id="amP2" style="background:var(--gold)" data-t="amP2">شاهد: السلسلة</button></div><p id="amC" aria-live="polite"></p><ul id="amT"></ul></div>
+<details><summary data-t="how">كيف حسبت؟</summary><p id="amEx"></p><p data-t="stamp"></p><p data-t="amAs"></p></details></div></section>
+<div id="sc" hidden role="dialog" aria-modal="true" aria-labelledby="scN"><div class="sheet"><div class="top"><h2 id="scN"></h2><button id="scX" data-t="close">أغلق</button></div><p id="scL"></p><p id="scLv" class="src"></p><div id="scS"></div><p id="scC" aria-live="polite"></p><div id="scQ"></div></div></div>
+<div id="src" hidden role="dialog" aria-modal="true" aria-labelledby="srcN"><div class="sheet"><div class="top"><h2 id="srcN" data-t="src">المصادر</h2><button id="srcX" data-t="close">أغلق</button></div><div id="srcL"></div></div></div>
 <div id="intro" role="dialog" aria-modal="true" aria-labelledby="inN"><div class="sheet">
-<h1 id="inN">الميزان</h1><p class="sub">نظام يستلهم العدل</p><p class="v" id="inV"></p>
-<p>تصوّر لاتحاد متآخٍ مبني بالسبعة: سبعة بيوت، ثم حارة من 49، ثم حي من 343، ثم مدينة وإقليم ودولة واتحاد. ابدأ من الأرض، واسحب وقرّب حتى باب البيت، والمس «القطاعات» لترى كيف يخدم بعضها بعضًا.</p>
-<p style="color:#47636a;font-size:15px">مسودة للنقاش، وليست دولة قائمة ولا قانونًا. العدل المطلق لله وحده، وكل ما هنا محاولة بشرية تخطئ وتُصحَّح.</p>
-<div class="row"><button id="go" style="background:var(--gold)">ادخل</button></div></div></div>
-<script src="lib.js"></script><script src="data.js"></script><script src="houses.js"></script><script src="globe.js"></script><script src="sectors.js"></script><script src="engine.js"></script><script src="amana.js"></script>
+<h1 id="inN" data-t="title">الميزان</h1><p class="sub" data-t="sub">نظام يستلهم العدل</p><div id="inV"></div>
+<p data-t="intro1"></p>
+<p style="color:#47636a;font-size:15px" data-t="intro2"></p>
+<div class="row"><button id="go" style="background:var(--gold)" data-t="go">ادخل</button><button id="lng2" data-t="lng">English</button></div></div></div>
+<div id="gv" hidden role="dialog" aria-modal="true" aria-labelledby="gvN"><div class="sheet"><div class="top"><h2 id="gvN"></h2><button id="gvX" data-t="close">أغلق</button></div><div id="gvB"></div></div></div>
+<script src="i18n.js"></script><script src="lib.js"></script><script src="data.js"></script><script src="houses.js"></script><script src="globe.js"></script><script src="sectors.js"></script><script src="engine.js"></script><script src="amana.js"></script><script src="gov.js"></script>
 <script>{
-const $=i=>document.getElementById(i);$('inV').innerHTML=`﴿${AYA.mizan.t}﴾<small>${AYA.mizan.r}</small>`;
+const $=i=>document.getElementById(i);
+function fill(){const d=document.documentElement;d.lang=LANG;d.dir=LANG==='en'?'ltr':'rtl';document.title=T('الميزان: نظام يستلهم العدل','Al-Mizan: a system inspired by justice');
+ document.querySelectorAll('[data-t]').forEach(e=>{const v=UI[e.dataset.t];if(v)e.textContent=T(v[0],v[1])});
+ $('inV').innerHTML=quote(AYA.mizan);$('cv').setAttribute('aria-label',T('لوحة زووم: اسحب للتحرك، وقرّب إصبعيك للتكبير','Zoom board: drag to move, pinch to zoom'));$('out').setAttribute('aria-label',T('ابتعد','Zoom out'));$('in').setAttribute('aria-label',T('اقترب','Zoom in'));
+ $('srcL').innerHTML='<h3>'+T('مصادر الأرقام والنصوص','Sources for figures and texts')+'</h3><ul>'+Object.values(SRC).map(s=>`<li><a href="${s[1]}" target="_blank" rel="noopener">${tr(s[0])}</a></li>`).join('')+'</ul><h3>'+T('افتراضات تصميم','Design assumptions')+'</h3><ul>'+DESIGN.map(d=>`<li>${tr(d)}</li>`).join('')+'</ul>'}
+fill();
+const swap=()=>{LANG=LANG==='en'?'ar':'en';try{localStorage.mlang=LANG}catch(e){}fill();['sc','gv'].forEach(i=>$(i).hidden=true);dispatchEvent(new Event('mlang'))};
+$('lng').onclick=swap;$('lng2').onclick=swap;
 $('go').onclick=()=>{$('intro').hidden=true};
-$('srcL').innerHTML='<h3>مصادر الأرقام والنصوص</h3><ul>'+Object.values(SRC).map(s=>`<li><a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a></li>`).join('')+'</ul><h3>افتراضات تصميم</h3><ul>'+DESIGN.map(d=>`<li>${d}</li>`).join('')+'</ul>';
 $('srcB').onclick=()=>{$('src').hidden=false;$('srcX').focus()};$('srcX').onclick=()=>{$('src').hidden=true};
 }</script>
 </body></html>
