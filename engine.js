@@ -71,7 +71,7 @@ function drawLens(f){if(f.n.lv===0)return;const{x,y,r}=f,P=kids(f.n).map(k=>[x+k
  const w=Math.max(2.5,r*.012);for(const[a,b]of GIVE)if(selS<0||selS===a||selS===b)dir(a,b,dk(SEC[a][1],.15),selS<0?w*.7:w*1.3);
  cx.textAlign='center';cx.textBaseline='middle';P.forEach(([X,Y,q],i)=>{const fs=Math.max(13,Math.min(30,q*.2));cx.font=`700 ${fs}px Alexandria,Tahoma,sans-serif`;cx.lineWidth=4;cx.strokeStyle='#ffffff';cx.strokeText(SEC[i][0],X,Y);cx.fillStyle='#1a1630';cx.fillText(SEC[i][0],X,Y)})}
 const PT=window.__pt=[],PX=window.__px=[];function paint(){const t0=performance.now(),b0=BM.size,t1=TX.size;paint0();const d=performance.now()-t0;PT.push(d);if(d>8)PX.push([d|0,focus().n.lv,cur.lv,crisp,FH?1:0]);if(PT.length>2000)PT.splice(0,1000)}
-let FH=null;function paint0(){budget=crisp?6:2;late=0;{const f=focus();FH=f.n.lv===0?f.n:null}cx.setTransform(D,0,0,D,0,0);cx.fillStyle='#ffffff';cx.fillRect(0,0,W,H);drawN(cur,V.x,V.y,V.r,0);const f=focus();labels(f);if(lens)drawLens(f);bar(f)}
+let FH=null;function paint0(){budget=crisp?6:2;late=0;{const f=focus();FH=f.n.lv===0?f.n:null}cx.setTransform(D,0,0,D,0,0);cx.fillStyle='#ffffff';cx.fillRect(0,0,W,H);drawN(cur,V.x,V.y,V.r,0);const f=focus();labels(f);if(lens)drawLens(f);if(window.AM&&AM.on)AM.draw(cx,W,H);bar(f)}
 /* ---------- الشريط ---------- */
 let shown='';
 function bar(f){const n=f.n,ins=n.lv===0&&f.r>Math.min(W,H)*.5,key=n.id+lens+selS+ins+(pick?pick.a:'');if(key===shown)return;shown=key;inside=ins;
@@ -85,19 +85,19 @@ let pick=null;const line=(a,b)=>{pick={id:focus().n.id,a,b};shown='';ask()};
 /* ---------- الحركة ---------- */
 let an=null;
 function screenOf(n){let x=V.x,y=V.y,r=V.r,m=cur;while(m.parent){r=r/m.r;x-=m.x*r;y-=m.y*r;m=m.parent}const p=[];m=n;while(m.parent){p.unshift(m);m=m.parent}for(const k of p){x+=k.x*r;y+=k.y*r;r*=k.r}return{x,y,r}}
-function to(n,d=1.3,G,YY){const{x,y,r}=screenOf(n),X=W/2,Y=YY||(n.parent?H/2-20:Y0()),g=G||(n.parent?fit():rootMin()*1.05);if(calm){cur=n;V={x:X,y:Y,r:g};settle();moved=1;ask();return}an={n,x,y,r,X,Y,G:g,t:0,d}}
+function to(n,d=1.3,G,YY,XX){const{x,y,r}=screenOf(n),X=XX||W/2,Y=YY||(n.parent?H/2-20:Y0()),g=G||(n.parent?fit():rootMin()*1.05);if(calm){cur=n;V={x:X,y:Y,r:g};settle();moved=1;ask();return}an={n,x,y,r,X,Y,G:g,t:0,d}}
 function stepAn(dt){const a=an;a.t=Math.min(1,a.t+dt/a.d);const e=a.t*a.t*(3-2*a.t),r=a.r*Math.pow(a.G/a.r,e),q=a.G===a.r?1-e:(1/r-1/a.G)/(1/a.r-1/a.G),z=r/a.r*q;V={x:a.X+(a.x-a.X)*z,y:a.Y+(a.y-a.Y)*z,r};cur=a.n;settle();if(a.t>=1)an=null}
 function zoom(f,x=W/2,y=H/2){an=null;V={x:x+(V.x-x)*f,y:y+(V.y-y)*f,r:V.r*f};settle();touch()}
 const touch=()=>{moved=1;crisp=0;ask()};
 let last=0,idle=0;
-function frame(t){requestAnimationFrame(frame);const dt=Math.min(.05,(t-last)/1000||0);last=t;if(document.hidden)return;if(an){const q=performance.now();stepAn(dt);const z=performance.now()-q;if(z>20)(window.__sa=window.__sa||[]).push([z|0,cur.lv,V.r|0]);moved=1;crisp=0;dirty=1}if(moved){moved=0;idle=t}if(!crisp&&!an&&t-idle>160&&!ptr.size){crisp=1;dirty=1}if(dirty||late){dirty=0;paint()}}
+function frame(t){requestAnimationFrame(frame);const dt=Math.min(.05,(t-last)/1000||0);last=t;if(document.hidden)return;if(an){const q=performance.now();stepAn(dt);const z=performance.now()-q;if(z>20)(window.__sa=window.__sa||[]).push([z|0,cur.lv,V.r|0]);moved=1;crisp=0;dirty=1}if(moved){moved=0;idle=t}if(!crisp&&!an&&t-idle>160&&!ptr.size){crisp=1;dirty=1}if(window.AM&&AM.playing)dirty=1;if(dirty||late){dirty=0;paint()}}
 /* ---------- اللمس ---------- */
 const ptr=new Map;let pin=null,dn=null;
 cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);an=null;ptr.set(e.pointerId,[e.clientX,e.clientY]);dn=ptr.size===1?{x:e.clientX,y:e.clientY,m:0,t:performance.now()}:null;pin=null};
 cv.onpointermove=e=>{const p=ptr.get(e.pointerId);if(!p)return;const dx=e.clientX-p[0],dy=e.clientY-p[1];p[0]=e.clientX;p[1]=e.clientY;if(ptr.size===2){const[a,b]=[...ptr.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),m=[(a[0]+b[0])/2,(a[1]+b[1])/2];if(pin){V.x+=m[0]-pin.m[0];V.y+=m[1]-pin.m[1];zoom(d/pin.d,...m)}pin={d,m}}else{if(dn)dn.m+=Math.abs(dx)+Math.abs(dy);if(!dn||dn.m>8){V.x+=dx;V.y+=dy;settle();touch()}}};
 cv.onpointerup=cv.onpointercancel=e=>{ptr.delete(e.pointerId);pin=null;if(e.type==='pointerup'&&dn&&dn.m<9&&performance.now()-dn.t<600)tap(e.clientX,e.clientY);dn=null;idle=performance.now();ask()};
 cv.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-Math.max(-120,Math.min(120,e.deltaY))*.0028),e.clientX,e.clientY)},{passive:false});
-function tap(px,py){const f=focus();
+function tap(px,py){if(window.AM&&AM.on&&AM.tap(px,py))return;const f=focus();
  if(f.n.lv===8){const u=kids(f.n)[0];if(inHex(px,py,f.x,f.y,u.r*f.r))return to(u,1.6);const c=globeCell((px-f.x)/f.r,(py-f.y)/f.r);if(!c)return;pick={id:f.n.id,a:c.pent?'محمية طبيعية '+(c.land?'برية':'بحرية'):c.land?'أرض أخرى':'بحر مفتوح',b:c.pent?'واحدة من 12 خلية خماسية. الكرة لا تُغطى بالسداسيات وحدها، فتُترك هذه الخلايا للنبات والحيوان.':c.land?'يمكن أن يقوم فيها اتحاد آخر بالبناء نفسه، إن اختار أهلها ذلك.':'بحر مفتوح للجميع، لا يملكه أحد.'};shown='';ask();return}
  if(f.n.lv===0){if(inside){const lx=(px-f.x)/f.r,ly=(py-f.y)/f.r;let b=null,bd=.14;for(const it of INSIDE){const d=Math.hypot(it[2]-lx,it[3]-ly);if(d<bd){bd=d;b=it}}if(b)line(b[0],b[1]);return}to(f.n,1.2,Math.min(W,H)*.56);return}
  const ks=kids(f.n);let hit=null;for(const k of ks)if(inHex(px,py,f.x+k.x*f.r,f.y+k.y*f.r,k.r*f.r))hit=k;
@@ -112,5 +112,5 @@ $('enter').onclick=()=>openScene(selS,focus().n.lv);
 function size(){D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;if(!V.r||V.r===1)V={x:W/2,y:Y0(),r:rootMin()};settle();crisp=0;idle=performance.now();ask()}
 addEventListener('resize',size);size();requestAnimationFrame(frame);
 addEventListener('keydown',e=>{if(!$('sc').hidden)return;if(e.key==='+'||e.key==='=')zoom(1.3);if(e.key==='-')zoom(1/1.3)});
-window.__m={bench(rr){cur=root;V={x:W/2,y:Y0(),r:rr};const T={};const tm=(k,f)=>{const t=performance.now();for(let i=0;i<20;i++)f();T[k]=((performance.now()-t)/20).toFixed(2)};crisp=1;for(let i=0;i<30;i++)paint0();tm('all',paint0);tm('globe',()=>drawN(root,V.x,V.y,V.r,0));tm('focus',()=>focus());const f=focus();tm('labels',()=>labels(f));tm('bar',()=>{shown='';bar(f)});return JSON.stringify(T)},TX,root,kids,to,jump,focus,get cur(){return cur},get V(){return V},setLens(v,s){lens=v;selS=s;shown='';ask()},title};
+window.__m={screenOf,ask,inHex,get fit(){return fit()},rootMin,Y0,get W(){return W},get H(){return H},bench(rr){cur=root;V={x:W/2,y:Y0(),r:rr};const T={};const tm=(k,f)=>{const t=performance.now();for(let i=0;i<20;i++)f();T[k]=((performance.now()-t)/20).toFixed(2)};crisp=1;for(let i=0;i<30;i++)paint0();tm('all',paint0);tm('globe',()=>drawN(root,V.x,V.y,V.r,0));tm('focus',()=>focus());const f=focus();tm('labels',()=>labels(f));tm('bar',()=>{shown='';bar(f)});return JSON.stringify(T)},TX,root,kids,to,jump,focus,get cur(){return cur},get V(){return V},setLens(v,s){lens=v;selS=s;shown='';ask()},title};
 }
