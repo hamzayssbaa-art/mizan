@@ -45,3 +45,15 @@ const BIO=[['الجبال','#e2d5c2',[2,6,7,1]],['النخيل','#f8dea0',[0,7,3
 LV.splice(4,0);
 LVTXT.push('المدينة: سبعة أحياء، 2,401 بيت. فيها مستشفى عام يخدم أحياءها السبعة.','الإقليم: سبع مدن، 16,807 بيوت.','الدولة: سبعة أقاليم، 117,649 بيتًا. لكل دولة بيئتها.','الاتحاد: سبع دول، 823,543 بيتًا. الانضمام طوعي، والخروج حق.','الأرض: خلايا سداسية تتراص بلا فراغ، و12 خلية خماسية محميات طبيعية في البر والبحر.');
 DESIGN.push('عدد البيوت في كل مستوى قوة للعدد 7 (7، 49، 343، 2,401...). هي أرقام تصميم، لا إحصاءات.','الدول والأقاليم والمدن وأسماؤها وبيئاتها من خيال التصميم، ولا ترسم حدود أي دولة حقيقية.');
+
+// الآيتان الجديدتان والمعاني الإنجليزية (صحيح إنترناشونال من quran-json)
+AYA.baqara={t:'لَآ إِكۡرَاهَ فِي ٱلدِّينِۖ',r:'البقرة 256، من الآية'};AYA.anam={t:'وَمَا مِن دَآبَّةٖ فِي ٱلۡأَرۡضِ وَلَا طَـٰٓئِرٖ يَطِيرُ بِجَنَاحَيۡهِ إِلَّآ أُمَمٌ أَمۡثَالُكُمۚ',r:'الأنعام 38، من الآية'};
+const AYA_EN={mizan:'And the heaven He raised and imposed the balance; that you not transgress within the balance',hud:'He has produced you from the earth and settled you in it',hashr:'so that it will not be a perpetual distribution among the rich from among you',maun:'For that is the one who drives away the orphan',maida:'And whoever saves one - it is as if he had saved mankind entirely',shura:'and whose affair is [determined by] consultation among themselves',baqara:'There shall be no compulsion in [acceptance of] the religion',anam:'And there is no creature on [or within] the earth or bird that flies with its wings except [that they are] communities like you'};
+HAD.b2363={t:'«فِي كُلِّ كَبِدٍ رَطْبَةٍ أَجْرٌ»',r:'صحيح البخاري 2363'};
+HAD.b3318={t:'«دَخَلَتِ امْرَأَةٌ النَّارَ فِي هِرَّةٍ رَبَطَتْهَا، فَلَمْ تُطْعِمْهَا، وَلَمْ تَدَعْهَا تَأْكُلُ مِنْ خِشَاشِ الأَرْضِ»',r:'صحيح البخاري 3318'};
+const HAD_EN={b2320:'"There is none amongst the Muslims who plants a tree or sows seeds, and then a bird, or a person or an animal eats from it, but is regarded as a charitable gift for him."',d3477:'"Muslims have common share in three (things): grass, water and fire."',b2363:'"Yes, there is a reward for serving any animate."',b3318:'"A woman entered the (Hell) Fire because of a cat which she had tied." She neither fed it nor let it eat the small creatures of the earth.'};
+SRC.b2363=['صحيح البخاري 2363، كتاب المساقاة، عن أبي هريرة.','https://sunnah.com/bukhari:2363'];
+SRC.b3318=['صحيح البخاري 3318، كتاب بدء الخلق، عن ابن عمر.','https://sunnah.com/bukhari:3318'];
+DESIGN.push('سهم الوقف للحيوان، ومسقى وبيت رعاية وبيطري وممر أخضر في كل حي: اقتراحات تصميم.','أقفال القائد السبعة ومدة السبع سنوات: اقتراحات تصميم للنقاش.');
+function quote(a,h){const ak=a&&Object.keys(AYA).find(k=>AYA[k]===a),hk=h&&Object.keys(HAD).find(k=>HAD[k]===h);
+ return (a?'<p class="v" lang="ar" dir="rtl">﴿'+a.t+'﴾<small>'+tr(a.r)+'</small></p>'+(LANG==='en'?'<p class="src">'+AYA_EN[ak]+'</p>':''):'')+(h?(LANG==='en'?'<p class="hd">'+HAD_EN[hk]+'<small>'+tr(h.r)+'</small></p>':'<p class="hd">'+h.t+'<small>'+h.r+'</small></p>'):'')}

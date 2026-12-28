@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<title>حديقة الميزان</title>
+<meta name="description" content="لوحة زووم لحديقة عامة ومزرعة دائرية: نفق طيور تمشي داخله، وخلية لعب للأطفال تشمل الجميع. تصوّر للنقاش.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light;--ink:#1a1630;--dim:#4d5a6b;--line:#dfe5ea;--gold:#ffc53d;--k:Alexandria,Tahoma,sans-serif;--m:'IBM Plex Sans Arabic',Tahoma,sans-serif}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}body{margin:0;overflow:hidden;background:#fff;color:var(--ink);font:400 16px/1.6 var(--m)}
+canvas{display:block}#cv{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;outline:none}
+button,.pg{font:600 15px/1.25 var(--m);color:inherit;background:#fff;border:2px solid var(--ink);border-radius:22px;min-height:44px;padding:8px 15px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button[aria-pressed=true],button[aria-current=true]{background:var(--ink);color:#fff}.go{background:var(--gold)}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #ef4466;outline-offset:2px}a{color:#0a5c80;text-underline-offset:3px}[hidden]{display:none!important}
+#top{position:fixed;top:10px;inset-inline:10px;display:flex;gap:8px;align-items:center;pointer-events:none;z-index:2}#top>*{pointer-events:auto}#top h1{font:700 18px/1.2 var(--k);margin:0;background:#fff;border:2px solid var(--ink);border-radius:22px;padding:9px 16px;margin-inline-end:auto;white-space:nowrap}
+#zoom{position:fixed;inset-inline-start:10px;top:66px;display:grid;gap:6px;z-index:2}#zoom button{width:44px;padding:0;font-size:22px;justify-content:center}
+#pan{position:fixed;z-index:3;background:#fff;border:2px solid var(--ink);display:flex;flex-direction:column}
+#lv{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:10px 12px 6px;flex:none}#lv button{justify-content:center;padding:4px;font-size:14px}
+#body{overflow-y:auto;padding:4px 16px 14px;overscroll-behavior:contain}#body h2{font:700 21px/1.35 var(--k);margin:6px 0 2px}#body p{margin:0 0 10px}#body h3{font:700 16px/1.4 var(--k);margin:14px 0 6px}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.sm{font-size:14px;color:var(--dim)}.tag{display:inline-block;background:#fff3cf;border-radius:8px;padding:1px 9px;font-size:14px;font-weight:600}.al{background:#ffe0e4;border-radius:12px;padding:8px 12px}
+dl{margin:0 0 10px;display:grid;grid-template-columns:auto 1fr;gap:4px 12px}dt{font-weight:600}dd{margin:0}#body ul{margin:0 0 10px;padding-inline-start:20px}#body li{margin-bottom:5px}
+details{margin:6px 0}summary{cursor:pointer;font-weight:600;padding:10px 0}#hide{border:0;border-radius:0;font-size:14px;color:var(--dim);flex:none;padding:4px;justify-content:center;background:none}#pan.min #body{display:none}
+#pt{width:100%;height:170px;border-radius:12px}
+@media(max-width:759px){#pan{inset:auto 0 0;max-height:45dvh;border-radius:20px 20px 0 0;border-width:2px 0 0}}
+@media(max-width:380px){#top h1{font-size:15px;padding:11px 11px}#top .pg,#top button{padding:8px 11px;font-size:14px}}
+@media(min-width:760px){#pan{top:66px;max-height:calc(100dvh - 78px);inset-inline-end:12px;width:380px;border-radius:20px;overflow:hidden}}
+#walk{position:fixed;inset:0;z-index:6;background:#000}#wc{width:100%;height:100%;touch-action:none}
+#wt{position:absolute;top:10px;inset-inline:10px;display:flex;gap:8px;align-items:start}#wt p{margin:0;margin-inline-end:auto;background:#fff;border-radius:16px;padding:7px 14px;font-weight:600;max-width:70%}#wt small{display:block;font-weight:400;font-size:14px}
+#wb{position:absolute;inset:auto 0 0;padding:10px 12px max(12px,env(safe-area-inset-bottom));max-width:640px;margin:auto}#wb>div{background:#fff;border-radius:20px;padding:10px 14px}
+#wp{margin:0 0 8px;min-height:3.2em}input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<canvas id="cv" tabindex="0" aria-label="لوحة زووم للحديقة: اسحب للتحرك، وقرّب إصبعيك للتكبير، والمس أي شيء ليشرح نفسه"></canvas>
+<div id="top"><h1>حديقة الميزان</h1><a class="pg" href="../">الميزان</a><button id="run">أوقف</button></div>
+<div id="zoom"><button id="zi" aria-label="اقترب">+</button><button id="zo" aria-label="ابتعد">−</button></div>
+<aside id="pan"><nav id="lv"></nav><div id="body" aria-live="polite"></div><button id="hide">أخفِ اللوحة</button></aside>
+<div id="walk" hidden role="dialog" aria-modal="true" aria-label="المشي داخل نفق الطيور"><canvas id="wc"></canvas>
+<div id="wt"><p><span id="wh"></span><small id="wd"></small></p><button id="wx">اخرج</button></div>
+<div id="wb"><div><p id="wp" aria-live="polite"></p><label class="sm" for="wz">مكانك في النفق</label><input type="range" id="wz" min="0" max="118" step="0.5" value="0"><div class="row" style="margin:0"><button id="wg" class="go"></button><button id="wn"></button></div></div></div></div>
+<script src="../madina/draw.js"></script><script src="birds.js"></script><script src="data.js"></script><script src="map.js"></script><script src="walk.js"></script>
+</body></html>
