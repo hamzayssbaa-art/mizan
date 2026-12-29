@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نظام الطواف السباعي</title>
+<meta name="claude:search" content="تصور تفاعلي بالعربية لتنظيم الطواف حول الكعبة: ثلاث حلقات منفصلة للأطفال والنساء والرجال، وسبع فترات يومية حسب مواقيت الصلاة في مكة، ودور للحجر الأسود، وعداد أشواط، وركعتا المقام. A tawaf organiser with an animated top-down map, weekly rota, queue and lap counter.">
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c0c0e);--ink:light-dark(#111114,#f4f2ee);--soft:light-dark(#55555c,#b5b2ac);--line:light-dark(#d4d4d8,#3a3a40);--field:light-dark(#efeff1,#19191d);--m:#0f625f;--w:#83305f;--k:#f0b429;--mt:light-dark(#0f625f,#66c7c2);--wt:light-dark(#83305f,#ec9cca)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+.band{padding:clamp(30px,5vw,64px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
+h1,h2{font-family:"Reem Kufi","Noto Sans Arabic",sans-serif;line-height:1.25;margin:0 0 10px}h1{font-size:clamp(32px,6vw,50px)}h2{font-size:clamp(25px,4vw,34px)}h3{margin:0 0 4px;font-size:18px}
+p{margin:0 0 14px;max-width:66ch}.soft{color:var(--soft)}small{font-size:14px}
+button,select,input[type=date]{font:600 16px "Noto Sans Arabic",sans-serif;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 14px;cursor:pointer}
+button.go{background:var(--ink);color:var(--bg);border-color:var(--ink)}button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--k);outline-offset:2px}input[type=range]{width:100%;min-height:44px;accent-color:var(--mt)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.k{background:var(--k);color:#111}.w{background:var(--w);color:#fff}.m{background:var(--m);color:#fff}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+a{color:var(--mt)}</style></head><body>
+<style>
+#top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:800px){#top{grid-template-columns:minmax(0,1fr)}}
+#map{width:100%;display:block}#map text{font:700 15px "Noto Sans Arabic",sans-serif;text-anchor:middle}
+.ring{animation:t linear infinite}@keyframes t{to{transform:rotate(-360deg)}}.stop .ring{animation-play-state:paused}
+#now{border-radius:12px;padding:16px 18px;margin:16px 0}#now b{display:block;font-size:22px;line-height:1.5}
+#clock{font:700 30px "Reem Kufi",sans-serif}
+</style>
+<div class="band"><div class="in" id="top"><div>
+<h1>نظام الطواف السباعي</h1>
+<p>ثلاث حلقات لا تختلط، وسبع فترات في اليوم، ودور منظم للحجر الأسود. الطواف لا يُغلق إلا لصلاة الجماعة.</p>
+<div class="row"><span id="clock"></span><span class="soft" id="cl"></span></div>
+<div id="now" aria-live="polite"></div>
+<label for="tm">جرّب أي ساعة من اليوم</label><input type="range" id="tm" min="0" max="1439" step="5">
+<div class="row"><input type="date" id="dt" aria-label="التاريخ"><button id="live" class="go">الآن في مكة</button></div>
+</div>
+<svg id="map" viewBox="-300 -300 600 600" role="img" aria-label="منظر علوي: الكعبة في الوسط، ثم حلقة الأطفال، ثم النساء، ثم الرجال. الطواف عكس عقارب الساعة."></svg>
+</div></div>
+
+<style>#wk{width:100%;border-collapse:separate;border-spacing:4px;table-layout:fixed;font-size:15px}#wk th{font-weight:600;font-size:13px;padding:4px 0}#wk th:first-child{width:27%;text-align:start}#wk td{text-align:center;padding:9px 0;border-radius:6px;font-weight:700}#wk td.on{outline:3px solid var(--ink);outline-offset:1px}.tag{border-radius:6px;padding:2px 12px;font-weight:700}</style>
+<div class="band" style="background:var(--field)"><div class="in"><h2>دور الحجر الأسود يدور كل يوم</h2>
+<p>الطواف مفتوح للجميع في كل الفترات. الذي يتناوب هو الوصول إلى الحجر فقط. كل يوم يتقدم الدور فترة، فتنال كل فئة كل الأوقات خلال الأسبوع.</p>
+<table id="wk"></table>
+<p class="row" style="margin-top:12px"><span class="tag m">ر رجال</span><span class="tag w">ن نساء</span><span class="tag k">ط أطفال</span></p></div></div>
+
+<style>.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(24px,4vw,56px)}#q{list-style:none;padding:0;margin:14px 0}#q li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}#q .soft{margin-inline-start:auto}.big{font:700 44px/1.2 "Reem Kufi",sans-serif}</style>
+<div class="band"><div class="in"><h2>الأول فالأول</h2>
+<p>من لم يلمس الحجر من قبل يُقدَّم على من يريد أن يعود، وداخل كل صف يُحفظ ترتيب الوصول.</p>
+<div class="two"><div>
+<div class="row"><button id="aM" class="m">رجل</button><button id="aW" class="w">امرأة</button><button id="aK" class="k">طفل ومرافق</button></div>
+<ul id="q"></ul>
+<div class="row"><button id="next" class="go">التالي إلى الحجر</button><button id="undo">تراجع</button><button id="back">يريد أن يعود</button></div>
+<p id="msg" aria-live="polite" style="margin-top:12px"></p><small class="soft">الأرقام الأولى أمثلة. الدور محفوظ على هذا الجهاز فقط.</small></div>
+<div><h3>كم شخصًا يصل فعلًا؟</h3>
+<label for="sec">ثوانٍ لكل شخص: <b id="so"></b></label><input type="range" id="sec" min="3" max="20">
+<label for="vis">طائفون في اليوم: <b id="vo"></b></label><input type="range" id="vis" min="20000" max="500000" step="10000">
+<div class="big" id="res"></div><p id="rt"></p></div></div></div></div>
+
+<style>#lap{background:#111114;color:#f7f5f0}#lap button{background:#111114;color:#f7f5f0;border-color:#77747a}#lap button.go{background:#f7f5f0;color:#111114}#dots{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(6px,2vw,20px);max-width:640px;margin:20px 0}#dots svg{width:100%;display:block}#lap p{min-height:3.5em}</style>
+<div class="band" id="lap"><div class="in"><h2>أشواطي السبعة</h2>
+<div id="dots"></div><p id="lt" aria-live="polite"></p>
+<div class="row"><button id="half" class="go">أشرت وكبّرت</button><button id="full">لمست الحجر</button><button id="lu">تراجع</button><button id="lr">طواف جديد</button></div>
+<p style="margin-top:16px;color:#c9c6c0">نصف الدائرة: إشارة من بعيد. الدائرة الكاملة: لمس. وكلا الشوطين صحيح.</p></div></div>
+
+<style>.steps{padding:0;margin:18px 0 0;list-style:none}.steps li{padding:14px 0;border-top:1px solid var(--line)}.steps li p{margin:0}</style>
+<div class="band"><div class="in two"><div><h2>ركعتان عند مقام إبراهيم</h2>
+<ol class="steps">
+<li><h3>اخرج من الحلقة مع اتجاه السير</h3><p>لا تقطع الطائفين ولا ترجع عكسهم.</p></li>
+<li><h3>صلِّ في مصلّى فئتك خلف المقام</h3><p>اجعل المقام بينك وبين الكعبة، والمصلّى خارج الحلقات.</p></li>
+<li><h3>إن كان مزدحمًا فصلِّ في أي مكان من المسجد</h3><p>القرب من المقام فضيلة وليس شرطًا.</p></li>
+<li><h3>ركعتان خفيفتان</h3><p>«الكافرون» في الأولى و«الإخلاص» في الثانية، ثم أفسح المكان لغيرك.</p></li></ol></div>
+<div><h2>إذا أُذّن للصلاة</h2>
+<ol class="steps">
+<li><h3>عند الأذان</h3><p>يتوقف دخول طائفين جدد، ويتوقف دور الحجر.</p></li>
+<li><h3>عند الإقامة</h3><p>يقف كل طائف ويصلي مع الجماعة، ويحفظ عدد أشواطه.</p></li>
+<li><h3>بعد السلام</h3><p>يكمل من حيث وقف. يبدأ الخروج من الحلقة الخارجية أولًا.</p></li>
+<li><h3>يوم الجمعة</h3><p>يمتد توقف الظهر إلى ساعة للخطبة والصلاة.</p></li></ol></div></div></div>
+
+<div class="band" style="background:var(--field)"><div class="in two"><div><h2>سلامة الأطفال أولًا</h2>
+<ol class="steps">
+<li><h3>لا يطوف طفل وحده</h3><p>لكل مجموعة صغيرة مشرفون مدرّبون. ومن هو دون السابعة يبقى مع أمه أو أبيه في حلقتهما.</p></li>
+<li><h3>سوار برقم الأهل</h3><p>ونقطة لقاء واحدة ثابتة عند مخرج الحلقة.</p></li>
+<li><h3>حاجز ومخرج طوارئ</h3><p>أقرب حلقة إلى الكعبة هي الأصعب إخلاءً، فلا تُفتح إلا بعدد محدود.</p></li></ol></div>
+<div><h2>كيف يصل الدور إلى الحجر؟</h2><p>عبور الرجال والنساء على الأرض يقطع الحلقات ويعيد الاختلاط. لذلك يحتاج النظام ممرًا علويًا أو سفليًا يصل إلى الحجر وحده، وهو المبيّن في الخريطة.</p><p>كبار السن وذوو الكراسي مع مرافقيهم لهم مسار مستقل في الأدوار العليا.</p></div></div></div>
+
+<div class="band"><div class="in"><h2>ما ثبت، وما هو اجتهاد</h2>
+<ol class="steps">
+<li><h3>لمس الحجر وتقبيله ثابت</h3><p>قبّله عمر اتباعًا للنبي ﷺ، وقال إنه حجر لا يضر ولا ينفع. <a href="https://hadeethenc.com/ar/browse/hadith/3024">البخاري 1597</a></p></li>
+<li><h3>والإشارة من بعيد ثابتة أيضًا</h3><p>طاف النبي ﷺ على بعير، وكان يشير إلى الركن ويكبّر. <a href="https://hadeethenc.com/ar/browse/hadith/65648">البخاري 1632</a></p></li>
+<li><h3>النساء طفن في وقت الرجال دون مخالطة</h3><p>أنكر عطاء منعهن من ذلك، وذكر أن عائشة كانت تطوف معتزلة عن الرجال. لهذا يفصل النظام بالمكان لا بالوقت. <a href="https://sunnah.com/bukhari:1618">البخاري 1618</a></p></li>
+<li><h3>البيت لا يُمنع عنه أحد في أي ساعة</h3><p>لهذا تبقى الحلقات الثلاث مفتوحة ليلًا ونهارًا. <a href="https://dorar.net/h/VIypEUWs?sims=1">الترمذي 868</a></p></li>
+<li><h3>ترتيب الحلقات والفترات السبع اجتهاد تنظيمي</h3><p>لم يرد نص يجعل الأطفال أقرب ثم النساء ثم الرجال، ولا يقسم اليوم سبع فترات. يحتاج ذلك إلى نظر العلماء ومهندسي الحشود.</p></li></ol>
+<p class="soft" style="margin-top:20px"><small>تصور مقترح، ليس نظامًا رسميًا ولا مرتبطًا بإدارة الحرم. المواقيت محسوبة فلكيًا لمكة وقد تختلف دقائق عن التقويم الرسمي، والعشاء في رمضان يتأخر عنها. مدد التوقف للصلاة تقديرية.</small></p></div></div>
+<script>
+{
+const $=i=>document.getElementById(i),R=Math.PI/180,N={m:['رجال','ر'],w:['نساء','ن'],k:['أطفال','ط']};
+const ORD=['m','w','m','w','m','w','k'],PN=['الفجر – الشروق','الشروق – الظهر','الظهر – العصر','العصر – المغرب','المغرب – العشاء','العشاء – نصف الليل','نصف الليل – الفجر'],DN=['أحد','إثن','ثلا','أرب','خمي','جمع','سبت'];
+const KEY='tawaf7',seed={q:[{n:1,g:'m',r:0},{n:2,g:'w',r:0},{n:3,g:'k',r:0},{n:4,g:'m',r:1},{n:5,g:'w',r:0},{n:6,g:'m',r:0}],c:6,last:null,h:[],laps:[],sec:6,vis:100000};
+let S=seed;try{S=Object.assign({},seed,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+// day = whole days since 1970 on the Makkah calendar; results are minutes after midnight
+function times(day){const n=day+2440587.9-2451545,g=(357.529+.98560028*n)*R,q=280.459+.98564736*n,L=(q+1.915*Math.sin(g)+.02*Math.sin(2*g))*R,e=23.439*R;
+ const dec=Math.asin(Math.sin(e)*Math.sin(L)),ra=Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L))/R/15;let eq=(q/15-ra)%24;if(eq>12)eq-=24;if(eq<-12)eq+=24;
+ const f=21.4225*R,noon=15-39.8262/15-eq,H=a=>Math.acos((Math.sin(a*R)-Math.sin(f)*Math.sin(dec))/(Math.cos(f)*Math.cos(dec)))/R/15;
+ const as=Math.atan(1/(1+Math.tan(Math.abs(f-dec))))/R,mg=noon+H(-.833);return[noon-H(-18.5),noon-H(-.833),noon+1/60,noon+H(as),mg,mg+1.5].map(x=>Math.round(x*60))}
+function edges(d){const a=times(d),f=times(d+1)[0]+1440;return[...a,Math.round((a[4]+f)/2),f]}
+const slot=(d,p)=>ORD[(((d+p)%7)+7)%7],wd=d=>(((d+4)%7)+7)%7;
+function state(day,min){let d=day,t=min;if(t<times(d)[0]){d--;t+=1440}const e=edges(d);let p=0;while(p<6&&t>=e[p+1])p++;
+ const len=[40,0,wd(d)===5?60:35,35,25,35,0][p];return{d,p,t,e,g:slot(d,p),pray:t<e[p]+len}}
+const mk=()=>{const x=new Date(Date.now()+108e5);return{day:Math.floor(x/864e5),min:x.getUTCHours()*60+x.getUTCMinutes()}};
+const hm=t=>{t=((t%1440)+1440)%1440;return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')};
+let live=true,cur=mk(),st;
+// map: north is up, Black Stone on the east corner
+const P=(r,a)=>[(r*Math.cos(a*R)).toFixed(1),(-r*Math.sin(a*R)).toFixed(1)];
+const ringOf=(r0,r1,n,fill,s,sz)=>{let o='';for(let i=0;i<n;i++){const [x,y]=P(r0+(r1-r0)*((i*.618)%1),i*360/n);o+=`<circle cx="${x}" cy="${y}" r="${sz}"/>`}return`<g class="ring" fill="${fill}" style="animation-duration:${s}s">${o}</g>`};
+const band=(r,w,c)=>`<circle r="${r}" fill="none" stroke="${c}" stroke-width="${w}"/>`;
+const arc=(r,a,b)=>`M${P(r,a)}A${r} ${r} 0 0 0 ${P(r,b)}`;
+$('map').innerHTML=band(112,36,'var(--k)')+band(160,46,'var(--w)')+band(219,54,'var(--m)')+
+ ringOf(100,124,26,'#111',46,3.6)+ringOf(144,177,48,'#fff',62,4)+ringOf(200,239,72,'#fff',80,4)+
+ `<path d="${arc(270,28,62)}" fill="none" stroke="var(--line)" stroke-width="34"/><path id="tp" d="${`M${P(264,62)}A264 264 0 0 1 ${P(264,28)}`}" fill="none"/><text fill="var(--ink)"><textPath href="#tp" startOffset="50%">مصلّى المقام</textPath></text>
+<g transform="rotate(-45)"><path d="M-30,-42A30 34 0 0 1 30,-42" transform="rotate(-0)" fill="none" stroke="var(--ink)" stroke-width="5"/></g>
+ <path d="M0-60L60 0L0 60L-60 0Z" fill="#111" stroke="#d8a93a" stroke-width="3"/><path d="M0-46L46 0L0 46L-46 0Z" fill="none" stroke="#d8a93a" stroke-width="1.5"/>
+ <text y="5" fill="#fff">الكعبة</text><g id="lane"></g><circle cx="60" r="9" fill="#111" stroke="#fff" stroke-width="3"/>
+ <circle cx="${P(84,42)[0]}" cy="${P(84,42)[1]}" r="7" fill="#d8a93a" stroke="#111" stroke-width="2"/>`+
+ [[112,'أطفال','#111','var(--k)'],[160,'نساء','#fff','var(--w)'],[219,'رجال','#fff','var(--m)']].map(([r,t,c,b])=>`<rect x="-27" y="${r-13}" width="54" height="26" rx="6" fill="${b}"/><text y="${r+6}" fill="${c}">${t}</text>`).join('')+
+ `<path d="${arc(258,200,232)}" fill="none" stroke="var(--ink)" stroke-width="3"/><path d="M-10-8L6 0L-10 8Z" fill="var(--ink)" transform="translate(${P(258,234)}) rotate(36)"/><text x="-215" y="235" fill="var(--ink)">اتجاه الطواف</text>`;
+const nxt=g=>S.q.filter(x=>x.g===g).sort((a,b)=>a.r-b.r||a.n-b.n)[0];
+function queue(){const o=[...S.q].sort((a,b)=>(b.g===st.g)-(a.g===st.g)||a.r-b.r||a.n-b.n);
+ $('q').innerHTML=o.slice(0,7).map(x=>`<li><span class="tag ${x.g}">${N[x.g][1]} ${x.n}</span>${x.r?'عائد':'أول مرة'}<span class="soft">${x.g===st.g?'دوره الآن':'ينتظر فترته'}</span></li>`).join('')+(o.length>7?`<li>و${o.length-7} آخرون</li>`:'')||'<li>لا أحد في الانتظار</li>';
+ const f=nxt(st.g);$('next').disabled=st.pray||!f;$('undo').disabled=!S.h.length;$('back').disabled=!S.last;
+ $('msg').textContent=st.pray?'الدور متوقف حتى تنتهي الصلاة.':S.last?`آخر من وصل إلى الحجر: ${N[S.last.g][1]} ${S.last.n}`:f?`التالي: ${N[f.g][1]} ${f.n}`:`لا أحد من فئة ${N[st.g][0]} في الانتظار.`}
+const snap=()=>{S.h.push(JSON.stringify([S.q,S.c,S.last]));S.h=S.h.slice(-20)};
+const add=(g,r)=>{S.q.push({n:++S.c,g,r})};
+for(const [i,g] of [['aM','m'],['aW','w'],['aK','k']])$(i).onclick=()=>{snap();add(g,0);save();queue()};
+$('next').onclick=()=>{const f=nxt(st.g);if(!f||st.pray)return;snap();S.q=S.q.filter(x=>x!==f);S.last=f;save();queue()};
+$('back').onclick=()=>{if(!S.last)return;snap();add(S.last.g,1);S.last=null;save();queue()};
+$('undo').onclick=()=>{if(!S.h.length)return;[S.q,S.c,S.last]=JSON.parse(S.h.pop());save();queue()};
+function calc(){const nf=x=>Math.round(x).toLocaleString('en-US'),open=1440-(wd(st.d)===5?195:170),n=open*60/S.sec,p=Math.min(100,n/S.vis*100);
+ $('sec').value=S.sec;$('vis').value=S.vis;$('so').textContent=S.sec;$('vo').textContent=nf(S.vis);$('res').textContent=nf(n)+' في اليوم';
+ $('rt').textContent=p>=100?'يكفي الوقت للجميع مرة واحدة.':`أي نحو ${p<10?p.toFixed(1):Math.round(p)}% من الطائفين. الباقون يشيرون ويكبّرون، وطوافهم تام.`}
+$('sec').oninput=e=>{S.sec=+e.target.value;save();calc()};$('vis').oninput=e=>{S.vis=+e.target.value;save();calc()};
+function laps(){const n=S.laps.length;$('dots').innerHTML=[...Array(7)].map((_,i)=>`<svg viewBox="-22 -22 44 44"><circle r="19" fill="${S.laps[i]===2?'#f0b429':'none'}" stroke="${i===n?'#f0b429':'#8a878d'}" stroke-width="2.5"/>${S.laps[i]===1?'<path d="M0-19A19 19 0 0 1 0 19Z" fill="#f0b429"/>':''}</svg>`).join('');
+ $('lt').textContent=n===7?'تم الطواف. توجّه الآن إلى ركعتي المقام.':n===0?'ابدأ من محاذاة الحجر الأسود، والكعبة عن يسارك، وطُف من خارج الحِجر.':`أتممت ${n} من 7. بين الركن اليماني والحجر: «ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار».`;
+ $('half').disabled=$('full').disabled=n===7;$('lu').disabled=!n}
+const lap=v=>{if(S.laps.length<7){S.laps.push(v);save();laps()}};
+$('half').onclick=()=>lap(1);$('full').onclick=()=>lap(2);$('lu').onclick=()=>{S.laps.pop();save();laps()};$('lr').onclick=()=>{S.laps=[];save();laps()};
+function draw(){st=state(cur.day,cur.min);const a=N[st.g][0];
+ $('clock').textContent=hm(cur.min);$('cl').textContent=DN[wd(cur.day)].length?new Date(cur.day*864e5).toLocaleDateString('ar-u-nu-latn',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'}):'';
+ $('tm').value=cur.min;$('dt').value=new Date(cur.day*864e5).toISOString().slice(0,10);
+ $('now').className=st.pray?'':st.g;$('now').style.cssText=st.pray?'background:var(--ink);color:var(--bg)':'';
+ $('now').innerHTML=(st.pray?'<b>وقت الصلاة: الطواف متوقف</b>':`<b>الحجر الآن: ${a}</b>`)+`${PN[st.p]} (${hm(st.e[st.p])} – ${hm(st.e[st.p+1])})<br>${st.pray?'بعدها دور':'ثم'} ${st.pray?a:N[st.p<6?slot(st.d,st.p+1):slot(st.d+1,0)][0]}`;
+ $('map').classList.toggle('stop',st.pray);
+ $('lane').innerHTML=st.pray?'':`<path d="M296 26L96 26L70 6" fill="none" stroke="var(--bg)" stroke-width="20"/><path d="M296 26L96 26L70 6" fill="none" stroke="var(--${st.g})" stroke-width="13"/><path d="M296 26L96 26L70 6" fill="none" stroke="${st.g==='k'?'#111':'#fff'}" stroke-width="5" stroke-dasharray="0 11" stroke-linecap="round"/><rect x="196" y="38" width="98" height="26" rx="6" fill="var(--bg)"/><text x="245" y="56" fill="var(--ink)">ممر الحجر</text>`;
+ const s0=st.d-wd(st.d);$('wk').innerHTML='<tr><th>الفترة</th>'+DN.map(x=>`<th>${x}</th>`).join('')+'</tr>'+PN.map((n,p)=>`<tr><th>${n}</th>${DN.map((_,i)=>{const g=slot(s0+i,p);return`<td class="${g}${s0+i===st.d&&p===st.p?' on':''}">${N[g][1]}</td>`}).join('')}</tr>`).join('');
+ queue();calc()}
+$('tm').oninput=e=>{live=false;cur={day:cur.day,min:+e.target.value};draw()};
+$('dt').onchange=e=>{if(!e.target.value)return;live=false;cur={day:Math.round(Date.parse(e.target.value+'T00:00Z')/864e5),min:cur.min};draw()};
+$('live').onclick=()=>{live=true;cur=mk();draw()};
+setInterval(()=>{if(live){const n=mk();if(n.min!==cur.min||n.day!==cur.day){cur=n;draw()}}},5000);
+draw();laps();
+window.T={times,edges,slot,state,hm};
+}
+</script></body></html>
