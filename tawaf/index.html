@@ -37,6 +37,36 @@ a{color:var(--mt)}</style></head><body>
 <svg id="map" viewBox="-300 -300 600 600" role="img" aria-label="منظر علوي: الكعبة في الوسط، ثم حلقة الأطفال، ثم النساء، ثم الرجال. الطواف عكس عقارب الساعة."></svg>
 </div></div>
 
+<style>
+#zb .zw{max-width:720px;margin:12px auto 0}
+#zl{gap:6px}#zl button{flex:1 1 0;padding:6px 8px}#zl button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#zm{width:100%;aspect-ratio:1;max-height:82vh;display:block;margin:10px auto 0;border-radius:12px;background:var(--field);touch-action:manipulation;cursor:zoom-in}
+#zm[data-l="4"]{cursor:default}#zm[data-l="4"] #zlane{opacity:.2}
+#zm text{font-family:"Noto Sans Arabic",Tahoma,sans-serif;font-weight:700;text-anchor:middle;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:.3em;stroke-linejoin:round;pointer-events:none}
+#zm text.dk{fill:#fff;stroke:none}
+#zm [data-v]{opacity:0;transition:opacity .35s;pointer-events:none}
+#zm[data-l="1"] [data-v*="1"],#zm[data-l="2"] [data-v*="2"],#zm[data-l="3"] [data-v*="3"],#zm[data-l="4"] [data-v*="4"]{opacity:1}
+#zm .t1{font-size:17px}#zm .t2{font-size:4.6px}#zm .t3{font-size:1.75px}#zm .t4{font-size:.27px}
+#zm .hl{fill:none;stroke:var(--ink);stroke-width:1.2px;vector-effect:non-scaling-stroke}
+#zc{min-height:7.5em;margin-top:12px}#zc b{display:block;font-size:18px}
+#zs ol{margin:8px 0 0;padding-inline-start:20px}#zs li{margin:4px 0}
+</style>
+<div class="band" id="zb"><div class="in"><h2>الخريطة بالتقريب</h2>
+<p>من الحرم كله، إلى المطاف، إلى الحلقة عند خط الحجر، إلى طائف واحد. المس الخريطة لتقترب، أو اختر المستوى.</p>
+<div class="zw">
+<div class="row" id="zl" role="group" aria-label="مستوى التقريب"><button data-z="1">الحرم</button><button data-z="2">المطاف</button><button data-z="3">الحلقة</button><button data-z="4">الفرد</button></div>
+<svg id="zm" role="img" aria-labelledby="zc"></svg>
+<div id="zc" aria-live="polite"></div>
+<details id="zs"><summary>مصادر الخريطة، وما هو تقريبي</summary>
+<ol>
+<li>أطوال جدران الكعبة الأربعة، والباب في الجدار بين الحجر الأسود والركن الشامي: <a href="https://saudipedia.com/en/article/1241/religion/the-grand-mosque/a-list-of-the-dimensions-of-the-four-sides-of-the-holy-kaaba">سعوديبيديا</a>. رسمتُ الكعبة مستطيلًا قريبًا منها.</li>
+<li>الحِجر جدار نصف دائري مقابل الجدار الشمالي الغربي، ارتفاعه 1.33 م، والطواف من خارجه كله: <a href="https://en.wikipedia.org/wiki/Hateem">ويكيبيديا</a>. عمق الحِجر في الرسم تقريبي، لأن المصدر لا يذكره.</li>
+<li>مقام إبراهيم على بعد أكثر من 10 أمتار بقليل من الكعبة: <a href="https://www.alarabiya.net/saudi-today/2017/01/24/%D9%87%D8%B0%D9%87-%D9%82%D8%B5%D8%A9-%D9%85%D9%82%D8%A7%D9%85-%D8%A7%D8%A8%D8%B1%D8%A7%D9%87%D9%8A%D9%85-%D8%B9%D9%86%D8%AF-%D8%A7%D9%84%D9%83%D8%B9%D8%A8%D8%A9">العربية</a>. لذلك يقع داخل حلقة الأطفال في هذا التصور.</li>
+<li>الصفا والمروة في الجهة الشرقية من المسجد: <a href="https://saudipedia.com/en/safa-and-marwa">سعوديبيديا</a>. باب الملك عبدالعزيز في الجنوب: <a href="https://madainproject.com/abdul_aziz_gate_(masjid_al_haram)">مشروع مدائن</a>. باب السلام على المسعى، أقرب إلى المروة: <a href="https://en.wikipedia.org/wiki/Baab-al-Salaam">ويكيبيديا</a>.</li>
+<li>ما خارج المطاف مبسّط ولا يطابق المقاسات. عرض الحلقات والحواجز، وأماكن المداخل والمخارج، والممرات تحت الحلقات، وممر الحجر، كلها اجتهاد تنظيمي يحتاج إلى نظر مهندسي الحشود.</li>
+</ol></details>
+</div></div></div>
+
 <style>#wk{width:100%;border-collapse:separate;border-spacing:4px;table-layout:fixed;font-size:15px}#wk th{font-weight:600;font-size:13px;padding:4px 0}#wk th:first-child{width:27%;text-align:start}#wk td{text-align:center;padding:9px 0;border-radius:6px;font-weight:700}#wk td.on{outline:3px solid var(--ink);outline-offset:1px}.tag{border-radius:6px;padding:2px 12px;font-weight:700}</style>
 <div class="band" style="background:var(--field)"><div class="in"><h2>دور الحجر الأسود يدور كل يوم</h2>
 <p>الطواف مفتوح للجميع في كل الفترات. الذي يتناوب هو الوصول إلى الحجر فقط. كل يوم يتقدم الدور فترة، فتنال كل فئة كل الأوقات خلال الأسبوع.</p>
@@ -152,12 +182,138 @@ function draw(){st=state(cur.day,cur.min);const a=N[st.g][0];
  $('map').classList.toggle('stop',st.pray);
  $('lane').innerHTML=st.pray?'':`<path d="M296 26L96 26L70 6" fill="none" stroke="var(--bg)" stroke-width="20"/><path d="M296 26L96 26L70 6" fill="none" stroke="var(--${st.g})" stroke-width="13"/><path d="M296 26L96 26L70 6" fill="none" stroke="${st.g==='k'?'#111':'#fff'}" stroke-width="5" stroke-dasharray="0 11" stroke-linecap="round"/><rect x="196" y="38" width="98" height="26" rx="6" fill="var(--bg)"/><text x="245" y="56" fill="var(--ink)">ممر الحجر</text>`;
  const s0=st.d-wd(st.d);$('wk').innerHTML='<tr><th>الفترة</th>'+DN.map(x=>`<th>${x}</th>`).join('')+'</tr>'+PN.map((n,p)=>`<tr><th>${n}</th>${DN.map((_,i)=>{const g=slot(s0+i,p);return`<td class="${g}${s0+i===st.d&&p===st.p?' on':''}">${N[g][1]}</td>`}).join('')}</tr>`).join('');
- queue();calc()}
+ queue();calc();dispatchEvent(new CustomEvent('tawafstate',{detail:st}))}
 $('tm').oninput=e=>{live=false;cur={day:cur.day,min:+e.target.value};draw()};
 $('dt').onchange=e=>{if(!e.target.value)return;live=false;cur={day:Math.round(Date.parse(e.target.value+'T00:00Z')/864e5),min:cur.min};draw()};
 $('live').onclick=()=>{live=true;cur=mk();draw()};
 setInterval(()=>{if(live){const n=mk();if(n.min!==cur.min||n.day!==cur.day){cur=n;draw()}}},5000);
 draw();laps();
-window.T={times,edges,slot,state,hm};
+window.T={times,edges,slot,state,hm,get st(){return st}};
 }
-</script></body></html>
+</script>
+<script>
+// zoom map: world units are metres, Kaaba centre at 0,0, north up (SVG y grows southward)
+{
+const Z=document.getElementById('zm'),R=Math.PI/180,f=n=>(+n).toFixed(2);
+// a = degrees counter-clockwise from east, as seen from above
+const P=(r,a)=>[r*Math.cos(a*R),-r*Math.sin(a*R)];
+const pt=(r,a)=>P(r,a).map(f).join(' ');
+const rot=(x,y,t)=>[x*Math.cos(t)-y*Math.sin(t),x*Math.sin(t)+y*Math.cos(t)];
+// Kaaba: rectangle close to the four walls (Saudipedia: 11.68 / 10.18 / 9.90 / 12.04 m); Black Stone corner points east
+const KW=11.9,KD=10.1,th=-Math.atan2(KW/2,KD/2);
+const [BS,LV,WS,YM]=[[KD/2,KW/2],[KD/2,-KW/2],[-KD/2,-KW/2],[-KD/2,KW/2]].map(([x,y])=>rot(x,y,th));
+const mid=(a,b,t=.5)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t],add=(a,b,k)=>[a[0]+b[0]*k,a[1]+b[1]*k],nrm=a=>{const l=Math.hypot(...a);return[a[0]/l,a[1]/l]};
+const nNW=nrm(mid(LV,WS)),nNE=nrm(mid(BS,LV));
+const MQ=add(mid(BS,LV),nNE,10.8);           // Maqam: a little over 10 m in front of the door wall
+const MQr=Math.hypot(...MQ),MQa=Math.atan2(-MQ[1],MQ[0])/R;
+// rings (inner, outer radius in metres) and the Mataf edge; all of this is a proposal, not a survey
+const RG={k:[14.6,21.5],w:[23,34],m:[35.5,54]},EDGE=58,AIN=-32,AOUT=24,ALANE=-12;
+const C={k:'var(--k)',w:'var(--w)',m:'var(--m)'},NM={k:'الأطفال',w:'النساء',m:'الرجال'};
+const L=[null,[-240,-240,480,480],[-66,-66,132,132],[1,-21.5,50,50],[24.7,-3.7,7,7]];
+const T=(x,y,s,v,c='')=>`<text x="${f(x)}" y="${f(y)}" class="t${v} ${c}" data-v="${v}">${s}</text>`;
+const Tm=(x,y,s,v)=>{const p=s.split('|');return p.map((q,i)=>T(x,y+(i-(p.length-1)/2)*[0,20,5.4,2.1,.44][v],q,v)).join('')};
+const ann=(r0,r1,c,extra='')=>`<circle r="${f((r0+r1)/2)}" fill="none" stroke="${c}" stroke-width="${f(r1-r0)}" ${extra}/>`;
+const arcP=(r,a,b)=>`M${pt(r,a)}A${f(r)} ${f(r)} 0 ${Math.abs(b-a)>180?1:0} ${b>a?0:1} ${pt(r,b)}`;
+const arrow=(x,y,ang,s,c='var(--ink)',v='')=>`<path d="M${f(-s)} ${f(-s*.7)}L${f(s*.6)} 0L${f(-s)} ${f(s*.7)}Z" fill="${c}" transform="translate(${f(x)} ${f(y)}) rotate(${f(-ang)})" ${v?`data-v="${v}"`:''}/>`;
+// seeded random so the crowd looks the same on every visit
+let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+const crowd=(g,n,dur)=>{const [a,b]=RG[g];let o='';for(let i=0;i<n;i++){const r=a+.6+(b-a-1.2)*rnd(),q=360*rnd();if(g==='k'&&Math.hypot(...P(r,q).map((v,j)=>v-MQ[j]))<2.6)continue;const[x,y]=P(r,q);o+=`<circle cx="${f(x)}" cy="${f(y)}" r=".32"/>`}
+ return`<g class="dots" fill="${g==='k'?'#222':'#fff'}" data-v="123">${o}${matchMedia('(prefers-reduced-motion: reduce)').matches?'':`<animateTransform attributeName="transform" type="rotate" from="0 0 0" to="-360 0 0" dur="${dur}s" repeatCount="indefinite"/>`}</g>`};
+let s='';
+// ---------- level 1: the Haram (simplified) ----------
+const floor='light-dark(#f2f0ea,#232327)',bld='light-dark(#d6d2c9,#303036)',mas='light-dark(#e4dccb,#3a352d)';
+s+=`<rect x="-215" y="-215" width="430" height="430" rx="34" fill="${bld}"/>`;
+s+=`<rect x="70" y="-205" width="32" height="250" rx="6" fill="${mas}"/>`;
+s+=`<circle r="${EDGE+6}" fill="${floor}"/>`;
+s+=T(86,60,'الصفا',1)+T(86,-212+4,'المروة',1)+`<text class="t1" data-v="1" transform="translate(86 -80) rotate(-90)">المسعى</text>`;
+for(const [x,y] of [[0,215],[-215,0],[-152,-152],[0,-215],[-152,152],[152,152]])s+=`<rect x="${x-9}" y="${y-9}" width="18" height="18" rx="4" fill="var(--ink)" data-v="1"/>`;
+s+=`<rect x="93" y="-139" width="18" height="18" rx="4" fill="var(--ink)" data-v="1"/>`;
+s+=Tm(0,180,'باب الملك|عبدالعزيز',1)+Tm(160,-130,'باب|السلام',1)+T(-130,0,'أبواب أخرى',1)+Tm(-110,-104,'الأدوار العليا:|مسار كبار السن|وذوي الكراسي',1);
+s+=T(0,-78,'المطاف',1);
+s+=`<path d="M0 196 L0 150 Q 0 90 ${pt(EDGE+4,-40)}" fill="none" stroke="var(--ink)" stroke-width="2.4" vector-effect="non-scaling-stroke" stroke-dasharray="6 5" data-v="1"/>`+arrow(...P(EDGE+5,-42),130,7,'var(--ink)','1');
+s+=`<path d="M${pt(EDGE+4,24)} Q 66 -40 70 -60" fill="none" stroke="var(--ink)" stroke-width="2.4" vector-effect="non-scaling-stroke" stroke-dasharray="6 5" data-v="1"/>`+arrow(70,-62,90,7,'var(--ink)','1');
+s+=Tm(-48,120,'إلى مداخل|الحلقات',1)+Tm(150,-30,'إلى|المسعى',1);
+// ---------- the Mataf ----------
+s+=`<circle r="${EDGE}" fill="${floor}"/>`;
+// Maqam prayer area behind the Maqam, outside the rings
+s+=`<path d="${arcP(57,36,64)}" fill="none" stroke="var(--line)" stroke-width="7"/>`+T(...P(57,50).map((v,i)=>v+(i?1.6:0)),'مصلّى المقام',2);
+s+=ann(...RG.k,C.k)+ann(...RG.w,C.w)+ann(...RG.m,C.m);
+// barriers between rings
+for(const r of [RG.k[0],RG.k[1],RG.w[0],RG.w[1],RG.m[0],RG.m[1]])s+=`<circle r="${r}" fill="none" stroke="var(--ink)" stroke-width="1.4" vector-effect="non-scaling-stroke" opacity=".55"/>`;
+s+=T(...P(34.8,8),'حاجز',3);
+// Maqam island inside the children ring
+s+=`<circle cx="${f(MQ[0])}" cy="${f(MQ[1])}" r="2.3" fill="${floor}" stroke="var(--ink)" stroke-width="1.4" vector-effect="non-scaling-stroke"/><rect x="${f(MQ[0]-.75)}" y="${f(MQ[1]-.75)}" width="1.5" height="1.5" rx=".25" fill="#d8a93a" stroke="#111" stroke-width="1" vector-effect="non-scaling-stroke"/>`;
+// crowd
+s+=crowd('k',90,40)+crowd('w',300,60)+crowd('m',520,80);
+// entrances and exits: men from the Mataf edge; women and children through passages under the outer rings
+const gate=(g,a,inn)=>{const[r0,r1]=RG[g],rm=(r0+r1)/2,dash=g==='m'?'':'stroke-dasharray="1.6 1.1"';
+ const from=inn?EDGE:rm,to=inn?rm:EDGE,[x,y]=P(to+(inn?1.2:-1.2),a);
+ return`<path d="M${pt(from,a)}L${pt(inn?rm+1.5:EDGE-1.5,a)}" stroke="${C[g]}" stroke-width="${g==='m'?2:1.6}" ${dash} fill="none"/><path d="M${pt(from,a)}L${pt(inn?rm+1.5:EDGE-1.5,a)}" stroke="var(--ink)" stroke-width="1" vector-effect="non-scaling-stroke" ${dash} fill="none" opacity=".7"/>`+arrow(...P(inn?rm+1:EDGE-1,a),inn?a+180:a,1.2)};
+for(const g of ['k','w','m'])s+=gate(g,AIN,1)+gate(g,AOUT,0);
+s+=Tm(...P(63,-40),'مداخل|الحلقات',2)+T(47,-31,'المخارج',2);
+for(const g of ['k','w','m']){const rm=(RG[g][0]+RG[g][1])/2,[ex,ey]=g==='m'?P(50,-29):P(rm,AIN-8.5);s+=T(ex,ey,'دخول '+NM[g],3)+(g==='m'?'':T(ex,ey+2.1,'من ممر سفلي',3))+T(...P(rm,g==='m'?AOUT-5.5:AOUT+5.5),'خروج '+NM[g],3)}
+
+// emergency exits from the children ring
+for(const a of [150,205]){const[x,y]=P(RG.k[1]+1,a);s+=`<rect x="${f(x-1)}" y="${f(y-1)}" width="2" height="2" fill="#d33" data-v="23"/>`+T(...P(RG.k[1]+4.4,a),'طوارئ',2)}
+// Black Stone line: start and end of every lap
+s+=`<path d="M${f(BS[0])} 0H${EDGE}" stroke="#d8a93a" stroke-width="1.6" vector-effect="non-scaling-stroke" stroke-dasharray="5 3"/>`;
+s+=T(36,-1.1,'خط الحجر: بداية الشوط ونهايته',3);
+// the Stone lane: way in and way out, under the rings
+s+=`<g id="zlane"></g>`;
+// Kaaba, Hijr, door, corners
+const poly=[BS,LV,WS,YM].map(p=>p.map(f).join(' ')).join('L');
+const H1=add(LV,nNW,1.9),H2=add(WS,nNW,1.9),Hc1=add(H1,nNW,8.4),Hc2=add(H2,nNW,8.4);
+s+=`<path d="M${H1.map(f).join(' ')}C${Hc1.map(f).join(' ')} ${Hc2.map(f).join(' ')} ${H2.map(f).join(' ')}" fill="light-dark(#e7e1d2,#2d2c31)" stroke="var(--ink)" stroke-width="2.2" vector-effect="non-scaling-stroke"/>`;
+s+=`<path d="M${poly}Z" fill="#111" stroke="#d8a93a" stroke-width="2" vector-effect="non-scaling-stroke"/>`;
+const D1=mid(BS,LV,.22),D2=mid(BS,LV,.38);s+=`<path d="M${D1.map(f).join(' ')}L${D2.map(f).join(' ')}" stroke="#d8a93a" stroke-width="5" vector-effect="non-scaling-stroke"/>`;
+s+=`<circle cx="${f(BS[0])}" cy="${f(BS[1])}" r=".55" fill="#111" stroke="#fff" stroke-width="2" vector-effect="non-scaling-stroke"/><circle cx="${f(YM[0])}" cy="${f(YM[1])}" r=".45" fill="#fff" stroke="#111" stroke-width="1.5" vector-effect="non-scaling-stroke"/>`;
+s+=T(0,1.4,'الكعبة',2,'dk');
+// names
+s+=T(23,-3.2,'الحجر الأسود',2)+`<path d="M${f(BS[0]+.6)} ${f(BS[1]-.4)}L11.2 -3.6" class="hl" data-v="2"/>`;
+s+=T(16,19.6,'الركن اليماني',2)+`<path d="M${f(YM[0]+.4)} ${f(YM[1]+.4)}L6.5 15.6" class="hl" data-v="2"/>`;
+const Hm=add(mid(LV,WS),nNW,5.4);s+=T(Hm[0],Hm[1]+1.5,'الحِجر',2);
+s+=T(MQ[0]+.5,MQ[1]-4,'مقام إبراهيم',2)+T(...mid(D1,D2).map((v,i)=>v+(i?-2.2:1.6)),'الباب',3);
+for(const g of ['k','w','m'])s+=T(...P((RG[g][0]+RG[g][1])/2,235).map((v,i)=>v+(i?1.6:0)),NM[g],2);
+s+=T(12.2,-1.3,'منطقة اللمس',3)+T(13.4,-17.9,'مقام إبراهيم',3)+T(13.4,-15.8,'حوله حاجز',3);
+// direction of tawaf
+s+=`<path d="${arcP(EDGE+3.5,196,232)}" fill="none" stroke="var(--ink)" stroke-width="2" vector-effect="non-scaling-stroke"/>`+arrow(...P(EDGE+3.5,233),233+90+180,1.8)+T(-44,57,'اتجاه الطواف',2);
+// ---------- level 4: one person just before the Black Stone line, in the women ring ----------
+{const y0=1.25,x0=28.2;let o='';
+ for(const [dx,dy] of [[-1.3,1.6],[1.2,.9],[-2,-1.2],[.9,-1.7],[2.3,2],[-.4,2.6],[2.6,-.5],[-2.6,.5],[1.7,-2.8],[-1.2,-2.9]])o+=`<circle cx="${f(x0+dx)}" cy="${f(y0+dy)}" r=".24" fill="var(--soft)"/>`;
+ o+=`<g transform="translate(${x0} ${y0})"><circle r=".9" fill="none" stroke="#fff" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-dasharray="3 3"/><ellipse rx=".27" ry=".15" fill="#fff"/><circle r=".11" fill="#111"/><path d="M0 -.3V-1.25" stroke="#fff" stroke-width="2.5" vector-effect="non-scaling-stroke"/></g>`+arrow(x0,y0-1.33,90,.16,'#fff');
+ o+=`<path d="M27.3 -2.75H25.3" stroke="#fff" stroke-width="2.5" vector-effect="non-scaling-stroke"/>`+arrow(25.15,-2.75,180,.16,'#fff');
+ s+=`<g data-v="4">${o}</g>`;
+ s+=T(x0,y0+1.15,'أنت هنا',4)+T(x0,2.9,'اترك مسافة ذراع بينك وبين من أمامك',4)+T(26.4,-3.15,'الكعبة عن يسارك',4)+T(30.4,-3.15,'حلقة النساء',4)+T(29.7,-.95,'عند هذا الخط:',4)+T(29.7,-.5,'أشر إلى الحجر وكبّر، ولا تقف',4)}
+// labels last, so rings and crowd never cover them
+{const tx=s.match(/<text[^>]*>[^<]*<\/text>/g);s=s.replace(/<text[^>]*>[^<]*<\/text>/g,'')+tx.join('')}
+Z.innerHTML=s;
+// ---------- live state: who has the Stone now, and prayer pause ----------
+const lane=document.getElementById('zlane');
+function live(st){const g=st&&!st.pray?st.g:null,col=g?C[g]:'var(--soft)';
+ const a1=ALANE,a2=ALANE-3.2,end1=[BS[0]+1.4,.9],end2=[BS[0]+1.6,2.2];
+ lane.innerHTML=[[a1,end1,'ذهاب'],[a2,end2,'إياب']].map(([a,e,n])=>`<path d="M${pt(EDGE,a)}L${pt(16,a)}L${e.map(f).join(' ')}" fill="none" stroke="${col}" stroke-width="1.25" stroke-linejoin="round" opacity="${g?1:.6}"/><path d="M${pt(EDGE,a)}L${pt(RG.k[0],a)}" fill="none" stroke="var(--bg)" stroke-width="1.6" vector-effect="non-scaling-stroke" stroke-dasharray="2 3"/>`).join('')+T(...P(27,ALANE-1.6).map((v,i)=>v+(i?2.6:0)),'طريقا ذهاب وإياب',3)+
+  T(...P(51,ALANE-10),'ممر الحجر',2)+T(...P(51,ALANE-10).map((v,i)=>v+(i?5:0)),g?'الآن: '+NM[g]:'متوقف للصلاة',2)+T(...P(40,-18),'ممر الحجر تحت الحلقات',3)+T(...P(40,-18).map((v,i)=>v+(i?2.1:0)),g?'الآن: '+NM[g]:'متوقف للصلاة',3);
+ try{st&&st.pray?Z.pauseAnimations():Z.unpauseAnimations()}catch(e){}}
+addEventListener('tawafstate',e=>live(e.detail));live(window.T&&window.T.st);
+// ---------- levels ----------
+const CAP=[null,
+ '<b>الحرم</b>المطاف في وسط الحرم، والمسعى في جهته الشرقية بين الصفا والمروة. تدخل من أبواب الحرم، مثل باب الملك عبدالعزيز في الجنوب، وتمشي إلى مداخل الحلقات في الجنوب الشرقي من المطاف. وتخرج من الشمال الشرقي نحو مصلّى المقام ثم المسعى. كبار السن وذوو الكراسي يطوفون في الأدوار العليا.',
+ '<b>المطاف</b>الحجر الأسود في ركن الكعبة الشرقي، والركن اليماني في الجنوب، والحِجر نصف دائرة في الشمال الغربي، ومقام إبراهيم أمام الباب. ثلاث حلقات بينها حواجز: الأطفال، ثم النساء، ثم الرجال. المداخل قبل خط الحجر، والمخارج بعده. حلقتا الأطفال والنساء لهما ممرات تحت الحلقات الخارجية، فلا يقطع أحد حلقة غيره.',
+ '<b>الحلقة عند خط الحجر</b>يبدأ الشوط عند خط الحجر وينتهي عنده. ممر الحجر يصل تحت الحلقات إلى منطقة اللمس، وله طريقان: ذهاب وإياب، ويعود الطائف بعد اللمس إلى حلقته. المقام يبعد أكثر من 10 أمتار عن الكعبة، فيقع داخل حلقة الأطفال، ولذلك يحيط به حاجز ويمر الأطفال حوله.',
+ '<b>طائف واحد</b>أنت في حلقة النساء عند خط الحجر. الكعبة عن يسارك، وتمشي عكس عقارب الساعة. عند الخط أشر إلى الحجر وكبّر وأنت تمشي، ولا تقف فيتزاحم من خلفك. وإن كان دورك في ممر الحجر فادخله من بداية الشوط.'];
+let lv=0,vb=L[1].slice(),anim=0;
+const setVB=b=>{vb=b;Z.setAttribute('viewBox',b.map(f).join(' '))};
+function go(n,instant){n=Math.max(1,Math.min(4,n));if(n===lv)return;lv=n;Z.dataset.l=n;document.getElementById('zc').innerHTML=CAP[n];
+ for(const b of document.querySelectorAll('#zl button'))b.setAttribute('aria-pressed',+b.dataset.z===n);
+ const A=vb.slice(),B=L[n],t0=performance.now(),D=instant||matchMedia('(prefers-reduced-motion: reduce)').matches?0:750;cancelAnimationFrame(anim);
+ const step=now=>{const u=D?Math.min(1,(now-t0)/D):1,e=u<.5?2*u*u:1-(-2*u+2)**2/2;
+  const w=Math.exp(Math.log(A[2])+(Math.log(B[2])-Math.log(A[2]))*e),cx=A[0]+A[2]/2+(B[0]+B[2]/2-A[0]-A[2]/2)*e,cy=A[1]+A[3]/2+(B[1]+B[3]/2-A[1]-A[3]/2)*e;
+  setVB([cx-w/2,cy-w/2,w,w]);if(u<1)anim=requestAnimationFrame(step)};
+ if(D)anim=requestAnimationFrame(step);else setVB(B.slice())}
+for(const b of document.querySelectorAll('#zl button'))b.onclick=()=>go(+b.dataset.z);
+Z.addEventListener('click',()=>go(lv+1));
+go(1,1);
+window.TZ={go,get level(){return lv},L,RG,MQ,MQr,MQa,BS,LV,WS,YM,EDGE,AIN,AOUT};
+}
+</script>
+</body></html>
