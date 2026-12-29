@@ -68,6 +68,27 @@ a{color:var(--mt)}</style></head><body>
 </div></div></div>
 
 <style>#wk{width:100%;border-collapse:separate;border-spacing:4px;table-layout:fixed;font-size:15px}#wk th{font-weight:600;font-size:13px;padding:4px 0}#wk th:first-child{width:27%;text-align:start}#wk td{text-align:center;padding:9px 0;border-radius:6px;font-weight:700}#wk td.on{outline:3px solid var(--ink);outline-offset:1px}.tag{border-radius:6px;padding:2px 12px;font-weight:700}</style>
+<style>
+#jr .who{gap:8px}#jr .who button[aria-pressed=true],#jsex button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}
+#jsex{margin-top:10px}#jsex[hidden]{display:none}
+#jnow{border-radius:12px;padding:14px 16px;margin:16px 0 0;background:var(--field)}#jnow b{display:block;font-size:18px}
+#jnow ul{list-style:none;padding:0;margin:6px 0 0}#jnow li{padding:2px 0}#jnow li.cur{font-weight:700}
+.jst{list-style:none;padding:0;margin:20px 0 0;counter-reset:j}
+.jst>li{counter-increment:j;display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 12px;padding:16px 0;border-top:1px solid var(--line)}
+.jst>li::before{content:counter(j);grid-row:span 3;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:700 18px "Reem Kufi",sans-serif;background:var(--ink);color:var(--bg)}
+.jst>li>*{grid-column:2}.jst h3{margin:6px 0 2px}.jst p{margin:0 0 6px}.jst .jx{display:flex;flex-wrap:wrap;gap:8px}
+.jst .note{border-inline-start:4px solid var(--k);padding-inline-start:10px}
+.src{font-size:14px;color:var(--soft)}.src a{white-space:nowrap}
+.rev{display:inline-block;font-size:13px;font-weight:700;border:1px solid var(--line);border-radius:6px;padding:0 6px}
+</style>
+<div class="band" id="jr"><div class="in"><h2>رحلة الزائر خطوة بخطوة</h2>
+<p>اختر من سيطوف، فتتغير الخطوات لتناسبه، ويظهر متى يكون دوره عند الحجر اليوم.</p>
+<div class="row who" role="group" aria-label="من سيطوف"><button data-g="m" class="m">رجل</button><button data-g="w" class="w">امرأة</button><button data-g="k" class="k">طفل</button><button data-g="e">كبير سن أو كرسي</button></div>
+<div class="row" id="jsex" role="group" aria-label="الحلقة التي يتبع دورها" hidden><span>يتبع دور:</span><button data-s="m">الرجال</button><button data-s="w">النساء</button></div>
+<div id="jnow" aria-live="polite"></div>
+<ol class="jst" id="jst"></ol>
+</div></div>
+
 <div class="band" style="background:var(--field)"><div class="in"><h2>دور الحجر الأسود يدور كل يوم</h2>
 <p>الطواف مفتوح للجميع في كل الفترات. الذي يتناوب هو الوصول إلى الحجر فقط. كل يوم يتقدم الدور فترة، فتنال كل فئة كل الأوقات خلال الأسبوع.</p>
 <table id="wk"></table>
@@ -106,12 +127,23 @@ a{color:var(--mt)}</style></head><body>
 <li><h3>بعد السلام</h3><p>يكمل من حيث وقف. يبدأ الخروج من الحلقة الخارجية أولًا.</p></li>
 <li><h3>يوم الجمعة</h3><p>يمتد توقف الظهر إلى ساعة للخطبة والصلاة.</p></li></ol></div></div></div>
 
-<div class="band" style="background:var(--field)"><div class="in two"><div><h2>سلامة الأطفال أولًا</h2>
+<style>.tg{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:0 6px;margin-inline-start:6px;vertical-align:middle;border:1px solid var(--line)}.tg.now{background:var(--ink);color:var(--bg);border-color:var(--ink)}</style>
+<div class="band" style="background:var(--field)" id="safe"><div class="in two"><div><h2>سلامة الأطفال أولًا</h2>
 <ol class="steps">
 <li><h3>لا يطوف طفل وحده</h3><p>لكل مجموعة صغيرة مشرفون مدرّبون. ومن هو دون السابعة يبقى مع أمه أو أبيه في حلقتهما.</p></li>
-<li><h3>سوار برقم الأهل</h3><p>ونقطة لقاء واحدة ثابتة عند مخرج الحلقة.</p></li>
-<li><h3>حاجز ومخرج طوارئ</h3><p>أقرب حلقة إلى الكعبة هي الأصعب إخلاءً، فلا تُفتح إلا بعدد محدود.</p></li></ol></div>
-<div><h2>كيف يصل الدور إلى الحجر؟</h2><p>عبور الرجال والنساء على الأرض يقطع الحلقات ويعيد الاختلاط. لذلك يحتاج النظام ممرًا علويًا أو سفليًا يصل إلى الحجر وحده، وهو المبيّن في الخريطة.</p><p>كبار السن وذوو الكراسي مع مرافقيهم لهم مسار مستقل في الأدوار العليا.</p></div></div></div>
+<li><h3>سوار برقم الأهل</h3><p>ونقطة لقاء واحدة ثابتة عند مخرج الحلقة.</p><p class="src">والحرم اليوم يعطي أساور سلامة مجانًا للأطفال وكبار السن وذوي الإعاقة من مراكز العناية بالضيوف، ليُعرف صاحبها ويُتصل بأهله. <span class="tg now">قائم اليوم</span> <a href="https://saudigazette.com.sa/article/666267/saudi-arabia/safety-bracelet-service-enhances-care-for-children-and-elderly-at-makkah-grand-mosque">سعودي جازيت، نوفمبر 2026</a></p></li>
+<li><h3>حاجز ومخرج طوارئ</h3><p>أقرب حلقة إلى الكعبة هي الأصعب إخلاءً، فلا تُفتح إلا بعدد محدود.</p><p class="src">مخرجا الطوارئ في الخريطة ينزلان إلى ممر سفلي كمداخل الحلقة. <span class="tg">اقتراح</span></p></li>
+<li><h3>حاجز حول المقام</h3><p>المقام يقع داخل حلقة الأطفال، فيحيط به حاجز يمر الأطفال حوله ولا يقفون عنده.</p><p class="src"><span class="tg">اقتراح</span></p></li>
+<li><h3>إذا ضاع طفل</h3><p>يقف الطفل في مكانه ويري سواره لأقرب مشرف. ويذهب الأهل إلى نقطة اللقاء، ولا يبحثون داخل الحلقات حتى لا يمشوا عكس الطائفين.</p><p class="src"><span class="tg">اقتراح</span></p></li>
+<li><h3>التعب والحر</h3><p>من تعب من الأطفال يخرج مع مشرفه من أقرب مخرج، ولا يُحمل داخل الحلقة.</p><p class="src"><span class="tg">اقتراح</span></p></li></ol></div>
+<div><h2>مسار كبار السن وذوي الكراسي</h2>
+<p>كبار السن وذوو الكراسي مع مرافقيهم لهم مسار مستقل في الأدوار العليا.</p>
+<ol class="steps">
+<li><h3>الطواف في الدور الأول</h3><p>خدمة الكراسي المتحركة متاحة اليوم في مطاف الدور الأول، وعلى سطح المسجد عربات لكبار السن وذوي الإعاقة. <span class="tg now">قائم اليوم</span></p><p class="src"><a href="https://gulfnews.com/world/gulf/saudi/saudi-arabia-free-and-paid-wheelchair-rentals-at-grand-mosque-1.1723281407506">غلف نيوز، أغسطس 2024</a></p></li>
+<li><h3>حارتان لا تختلطان</h3><p>في الدور الأول حارة للرجال وحارة للنساء، وكل كرسي مع مرافقه في حارة صاحبه، والسير عكس عقارب الساعة كما في الأسفل.</p><p class="src"><span class="tg">اقتراح</span></p></li>
+<li><h3>الحجر من الدور الأول</h3><p>يشير ويكبّر في كل شوط. ومن جاء دور فئته ويريد اللمس، ينزل بمصعد إلى ممر الحجر مباشرة دون أن يعبر الحلقات.</p><p class="src"><span class="tg">اقتراح</span></p></li>
+<li><h3>عند الصلاة</h3><p>تقف الكراسي في جانب الحارة، ويصلي صاحبها في مكانه ويحفظ عدد أشواطه.</p><p class="src"><span class="tg">اقتراح</span></p></li>
+<li><h3>مصلّى قريب</h3><p>في الدور الأول من توسعة الملك فهد مصليات لكبار السن وذوي الإعاقة قرب البابين 91 و64، وفيها يصلون ركعتي الطواف إن شاؤوا. <span class="tg now">قائم اليوم</span></p><p class="src"><a href="https://saudigazette.com.sa/article/646019/SAUDI-ARABIA/A-range-of-integrated-services-for-the-elderly-at-Makkah-Grand-Mosque-nbsp">سعودي جازيت، أكتوبر 2024</a></p></li></ol></div></div></div>
 
 <div class="band"><div class="in"><h2>ما ثبت، وما هو اجتهاد</h2>
 <ol class="steps">
@@ -314,6 +346,76 @@ for(const b of document.querySelectorAll('#zl button'))b.onclick=()=>go(+b.datas
 Z.addEventListener('click',()=>go(lv+1));
 go(1,1);
 window.TZ={go,get level(){return lv},L,RG,MQ,MQr,MQa,BS,LV,WS,YM,EDGE,AIN,AOUT};
+}
+</script>
+<script>
+// visitor journey: steps change with who is walking, and the Stone turns come from the live schedule
+{
+const $=i=>document.getElementById(i),K='tawaf7j';
+const A=(h,t)=>`<a href="${h}">${t}</a>`;
+const B1632=A('https://sunnah.com/bukhari:1632','البخاري 1632'),AD1892=A('https://sunnah.com/abudawud:1892','أبو داود 1892، وحسّنه الألباني'),M1218=A('https://sunnah.com/muslim:1218a','مسلم 1218');
+const GN=A('https://gulfnews.com/world/gulf/saudi/saudi-arabia-free-and-paid-wheelchair-rentals-at-grand-mosque-1.1723281407506','غلف نيوز، أغسطس 2024');
+const REV='<span class="rev">يحتاج مراجعة عالم</span>';
+const RING={m:'حلقة الرجال، وهي الخارجية',w:'حلقة النساء، وهي الوسطى',k:'حلقة الأطفال، وهي الأقرب إلى الكعبة'};
+const GN_={m:'الرجال',w:'النساء',k:'الأطفال'};
+let J={g:'m',s:'m'};try{Object.assign(J,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(J))}catch(e){}};
+const turn=()=>J.g==='e'?J.s:J.g;
+// [title, text by group, map level or 0, extra]
+const STEPS=[
+ ['اختر فئتك',{
+  m:'تطوف في '+RING.m+'. ولا يدخلها إلا الرجال.',
+  w:'تطوفين في '+RING.w+'. ولا تدخلها إلا النساء.',
+  k:'يطوف الطفل في '+RING.k+'، مع مشرف مدرّب ومجموعة صغيرة. ومن هو دون السابعة لا يدخلها، بل يبقى مع أمه أو أبيه في حلقتهما.',
+  e:'تطوف مع مرافقك في مطاف الدور الأول، ولا تنزل إلى الحلقات. خدمة الكراسي متاحة اليوم في مطاف الدور الأول. <span class="src">'+GN+'</span>'},1],
+ ['الدخول',{
+  m:'ادخل من أي باب من أبواب الحرم، وامشِ إلى مداخل الحلقات في الجنوب الشرقي من المطاف، قبل خط الحجر. تدخل حلقتك من حافة المطاف مباشرة.',
+  w:'ادخلي من أي باب من أبواب الحرم، وامشي إلى مداخل الحلقات في الجنوب الشرقي من المطاف، قبل خط الحجر. تنزلين إلى ممر تحت حلقة الرجال يوصلك إلى حلقتك، فلا تقطعين حلقة غيرك.',
+  k:'يأخذ الطفل سواره قبل الدخول، ثم ينزل مع مشرفه إلى ممر تحت الحلقتين يوصله إلى حلقة الأطفال قبل خط الحجر.',
+  e:'اصعد بالمصعد أو المنحدر إلى الدور الأول، وادخل حارة فئتك قبل محاذاة الحجر.'},2,'pray'],
+ ['الأشواط السبعة',{
+  _:'ابدأ من محاذاة الحجر الأسود، والكعبة عن يسارك، وطُف عكس عقارب الساعة من خارج الحِجر. كلما حاذيت الحجر أشر إليه وكبّر وأنت تمشي، فقد كان النبي ﷺ يفعل ذلك وهو على بعير <span class="src">'+B1632+'</span>. وبين الركن اليماني والحجر قل: «ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار» <span class="src">'+AD1892+'</span>.',
+  w:'ابدئي من محاذاة الحجر الأسود، والكعبة عن يسارك، وطوفي عكس عقارب الساعة من خارج الحِجر. كلما حاذيتِ الحجر أشيري إليه وكبّري وأنتِ تمشين، فقد كان النبي ﷺ يفعل ذلك وهو على بعير <span class="src">'+B1632+'</span>. وبين الركن اليماني والحجر قولي: «ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار» <span class="src">'+AD1892+'</span>.',
+  k:'يبدأ الطفل من محاذاة الحجر الأسود، والكعبة عن يساره، ويمشي عكس عقارب الساعة. يعدّ المشرف الأشواط للمجموعة، ويشير الأطفال إلى الحجر ويكبّرون كلما حاذوه <span class="src">'+B1632+'</span>.'},4,'lap'],
+ ['دورك عند الحجر',{
+  _:'عبور الرجال والنساء على الأرض يقطع الحلقات ويعيد الاختلاط. لذلك يحتاج النظام ممرًا علويًا أو سفليًا يصل إلى الحجر وحده، وهو المبيّن في الخريطة. إن كانت فترة فئتك فادخل صف الممر عند مداخل الحلقات، ويُقدَّم من لم يلمس الحجر على من يريد أن يعود. للممر طريقا ذهاب وإياب، فتعود بعد اللمس إلى مدخل حلقتك. والأنسب أن تلمس قبل الشوط الأول أو بعد ركعتي الطواف: فقد استلم النبي ﷺ الركن ثم طاف، ورجع إليه بعد الركعتين فاستلمه <span class="src">'+M1218+'</span>. أما الخروج من الطواف في وسطه للمس ثم الرجوع إليه '+REV+'.',
+  w:'عبور الرجال والنساء على الأرض يقطع الحلقات ويعيد الاختلاط. لذلك يحتاج النظام ممرًا علويًا أو سفليًا يصل إلى الحجر وحده، وهو المبيّن في الخريطة. إن كانت فترة فئتك فادخلي صف الممر عند مداخل الحلقات، وتُقدَّم من لم تلمس الحجر على من تريد أن تعود. للممر طريقا ذهاب وإياب، فتعودين بعد اللمس إلى مدخل حلقتك. والأنسب أن تلمسي قبل الشوط الأول أو بعد ركعتي الطواف: فقد استلم النبي ﷺ الركن ثم طاف، ورجع إليه بعد الركعتين فاستلمه <span class="src">'+M1218+'</span>. أما الخروج من الطواف في وسطه للمس ثم الرجوع إليه '+REV+'.',
+  k:'للأطفال فترة واحدة في اليوم. يمسك المشرف بيد الطفل في الممر ذهابًا وإيابًا، ثم يعودان إلى مدخل حلقة الأطفال. وإن لم يكن دورهم فالإشارة والتكبير تكفي، وطوافهم تام.',
+  e:'تتبع دور الفئة التي اخترتها. ينزل بك مصعد من الدور الأول إلى ممر الحجر مباشرة، دون أن تعبر الحلقات. وإن لم يكن دورك فالإشارة والتكبير من مكانك، وطوافك تام.'},3,'turn'],
+ ['ركعتا الطواف خلف المقام',{
+  _:'بعد الشوط السابع اخرج من مخرج حلقتك بعد خط الحجر، مع اتجاه السير، ولا تقطع الطائفين. صلِّ ركعتين في مصلّى فئتك خلف المقام، واجعل المقام بينك وبين الكعبة. وإن كان مزدحمًا فصلِّ في أي مكان من المسجد. وكان النبي ﷺ يقرأ فيهما «قل هو الله أحد» و«قل يا أيها الكافرون» <span class="src">'+M1218+'</span>.',
+  w:'بعد الشوط السابع اخرجي من مخرج حلقتك بعد خط الحجر، مع اتجاه السير، ولا تقطعي الطائفين. صلّي ركعتين في مصلّى فئتك خلف المقام، واجعلي المقام بينك وبين الكعبة. وإن كان مزدحمًا فصلّي في أي مكان من المسجد. وكان النبي ﷺ يقرأ فيهما «قل هو الله أحد» و«قل يا أيها الكافرون» <span class="src">'+M1218+'</span>.',
+  k:'يخرج الأطفال مع مشرفهم من مخرج حلقتهم بعد خط الحجر، ويصلّون ركعتين في مصلّى الأطفال خلف المقام، أو في أي مكان من المسجد عند الزحام.',
+  e:'صلِّ ركعتين حيث تيسّر في الدور الأول، أو في مصليات كبار السن وذوي الإعاقة في الدور الأول من توسعة الملك فهد. والصلاة في أي مكان من المسجد جائزة عند الزحام.'},2],
+ ['الخروج',{
+  _:'اترك مكان الصلاة لغيرك، واخرج نحو المسعى إن كنت معتمرًا، أو إلى أبواب الحرم. لا ترجع عكس الطائفين.',
+  w:'اتركي مكان الصلاة لغيرك، واخرجي نحو المسعى إن كنتِ معتمرة، أو إلى أبواب الحرم. لا ترجعي عكس الطائفين.',
+  k:'يسلّم المشرف الطفل لأهله عند نقطة اللقاء عند مخرج حلقة الأطفال، ويطابق رقم السوار قبل التسليم.',
+  e:'انزل بالمصعد إلى الدور الذي تريده، والمسعى للمعتمرين في الجهة الشرقية.'},1],
+ ['العودة',{
+  _:'الحلقات مفتوحة ليلًا ونهارًا، ولا تتوقف إلا لصلاة الجماعة، فارجع متى شئت. وإن أردت لمس الحجر مرة أخرى فادخل الصف من جديد، ويسبقك من لم يلمسه بعد. وإن ضاع منك أحد فاذهب إلى نقطة اللقاء، ولا تبحث داخل الحلقات.',
+  w:'الحلقات مفتوحة ليلًا ونهارًا، ولا تتوقف إلا لصلاة الجماعة، فارجعي متى شئتِ. وإن أردتِ لمس الحجر مرة أخرى فادخلي الصف من جديد، وتسبقك من لم تلمسه بعد. وإن ضاع منك أحد فاذهبي إلى نقطة اللقاء، ولا تبحثي داخل الحلقات.',
+  k:'إن أراد الطفل أن يطوف مرة أخرى فمع مشرف ومجموعة جديدة. وإن ضاع طفل فيقف في مكانه ويري سواره لأقرب مشرف، ويذهب أهله إلى نقطة اللقاء.'},0]];
+function turns(st){const g=turn(),d=st.d,o=[];for(let p=0;p<7;p++)if(T.slot(d,p)===g)o.push({p,a:st.e[p],b:st.e[p+1],cur:p===st.p});return o}
+const PN=['الفجر – الشروق','الشروق – الظهر','الظهر – العصر','العصر – المغرب','المغرب – العشاء','العشاء – نصف الليل','نصف الليل – الفجر'];
+function render(){const st=T.st;if(!st)return;const g=J.g,tg=turn();
+ for(const b of document.querySelectorAll('#jr .who button'))b.setAttribute('aria-pressed',b.dataset.g===g);
+ $('jsex').hidden=g!=='e';for(const b of document.querySelectorAll('#jsex button'))b.setAttribute('aria-pressed',b.dataset.s===J.s);
+ const ts=turns(st),now=!st.pray&&st.g===tg;
+ $('jnow').innerHTML=`<b>${st.pray?'الآن وقت صلاة: الدخول والدور متوقفان':now?'دور '+GN_[tg]+' عند الحجر الآن':'الحجر الآن ل'+GN_[st.g]}</b>فترات ${GN_[tg]} عند الحجر في هذا اليوم:<ul>${ts.map(x=>`<li class="${x.cur?'cur':''}">${PN[x.p]}: ${T.hm(x.a)} – ${T.hm(x.b)}${x.cur?' (الآن)':''}</li>`).join('')}</ul>`;
+ $('jst').innerHTML=STEPS.map(([h,tx,z,x],i)=>{const t=tx[g]||tx._;let extra='';
+  if(x==='pray'&&st.pray)extra='<p class="note">الآن وقت صلاة: يتوقف دخول طائفين جدد حتى تنتهي الصلاة. ومن كان يطوف يصلي مع الجماعة ويحفظ عدد أشواطه.</p>';
+  if(x==='lap'&&g!=='k')extra=g==='w'?'<p class="note">إذا أقيمت الصلاة فقفي وصلّي مع الجماعة، واحفظي عدد أشواطك، ثم أكملي من حيث وقفتِ.</p>':'<p class="note">إذا أقيمت الصلاة فقف وصلِّ مع الجماعة، واحفظ عدد أشواطك، ثم أكمل من حيث وقفت.</p>';
+  if(x==='turn')extra=`<p class="note">${now?'فترة '+GN_[tg]+' الآن، حتى '+T.hm(st.e[st.p+1])+'.':ts.length?'فترات '+GN_[tg]+' اليوم مكتوبة أعلاه.':''}</p>`;
+  const btn=[z?`<button data-z="${z}">على الخريطة</button>`:'',x==='lap'?'<button data-go="lap">عدّاد الأشواط</button>':''].join('');
+  return`<li><h3>${h}</h3><p>${t}</p>${extra}${btn?`<div class="jx">${btn}</div>`:''}</li>`}).join('')}
+document.querySelector('#jr .who').onclick=e=>{const b=e.target.closest('button');if(!b)return;J.g=b.dataset.g;save();render()};
+$('jsex').onclick=e=>{const b=e.target.closest('button');if(!b)return;J.s=b.dataset.s;save();render()};
+$('jst').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.z){window.TZ&&TZ.go(+b.dataset.z);$('zb').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+ if(b.dataset.go)$(b.dataset.go).scrollIntoView({behavior:'smooth'})};
+addEventListener('tawafstate',render);render();
+window.TJ={render,get J(){return J},STEPS};
 }
 </script>
 </body></html>

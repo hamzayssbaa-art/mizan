@@ -20,7 +20,7 @@ const ok = (c, m) => { (c ? pass++ : fail++); log.push((c ? 'PASS ' : 'FAIL ') +
     const r = await p.evaluate(() => {
       const sw = document.documentElement.scrollWidth, cw = document.documentElement.clientWidth;
       const over = [...document.querySelectorAll('body *')].filter(e => { const b = e.getBoundingClientRect(); return b.width && (b.right > cw + 1 || b.left < -1) && !e.closest('svg'); }).map(e => e.tagName + '#' + e.id + '.' + e.className).slice(0, 5);
-      const small = [...document.querySelectorAll('button,input')].filter(e => e.getBoundingClientRect().height < 44).map(e => e.id);
+      const small = [...document.querySelectorAll('button,input')].filter(e => e.getClientRects().length && e.getBoundingClientRect().height < 44).map(e => e.id);
       return { dir: document.documentElement.dir, lang: document.documentElement.lang, sw, cw, over, small, bg: getComputedStyle(document.body).backgroundColor, now: document.getElementById('now').textContent };
     });
     const tag = `${w}px ${scheme}`;
